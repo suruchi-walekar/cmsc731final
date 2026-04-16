@@ -49,9 +49,17 @@ public class PianoHandTracker : MonoBehaviour
     private void Start()
     {
         if (pianoOctave != null)
+        {
             _keys = pianoOctave.GetComponentsInChildren<PianoKey>();
+            // This tracker owns all key input — disable physics trigger callbacks
+            // on the keys so they don't double-fire on a real headset.
+            foreach (PianoKey key in _keys)
+                key.UseTrackerOnly = true;
+        }
         else
+        {
             Debug.LogWarning("[PianoHandTracker] pianoOctave is not assigned.");
+        }
     }
 
     private void Update()

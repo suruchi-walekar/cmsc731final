@@ -73,10 +73,15 @@ public class PianoKey : MonoBehaviour
             transform.localPosition, target, pressSpeed * Time.deltaTime);
     }
 
-    // ── Trigger callbacks ──────────────────────────────────────────────────────
+    // ── Trigger callbacks (physics capsules, real headset only) ───────────────
+
+    // Set to true by PianoHandTracker so physics contacts are ignored when the
+    // position-based tracker is already handling input.
+    [System.NonSerialized] public bool UseTrackerOnly = false;
 
     private void OnTriggerEnter(Collider other)
     {
+        if (UseTrackerOnly) return;
         if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
 
         float keyTopY = transform.position.y + _collider.bounds.extents.y;
@@ -88,6 +93,7 @@ public class PianoKey : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (UseTrackerOnly) return;
         if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
 
         _contactCount = Mathf.Max(0, _contactCount - 1);
