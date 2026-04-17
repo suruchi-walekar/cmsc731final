@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -41,6 +42,10 @@ public class PianoKey : MonoBehaviour
              "Set to 'Nothing' to accept contacts from any layer.")]
     [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
 
+    // ── Voice limiter (shared across all keys) ────────────────────────────────
+    private static readonly List<AudioSource> _activeVoices = new List<AudioSource>();
+    private const int MaxVoices = 16;
+
     // ── Internal state ─────────────────────────────────────────────────────────
     private Vector3 _restLocalPos;
     private Vector3 _pressedLocalPos;
@@ -59,7 +64,9 @@ public class PianoKey : MonoBehaviour
 
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
-        _audio.spatialBlend = 1f; // 3D sound
+        _audio.spatialBlend = 1f;
+        _audio.volume = 0.75f;
+        _audio.priority = 64;
 
         _restLocalPos = transform.localPosition;
         _pressedLocalPos = _restLocalPos - new Vector3(0f, pressDepth, 0f);
@@ -122,7 +129,19 @@ public class PianoKey : MonoBehaviour
         _isPressed = true;
 
         if (_audio.clip != null)
-            _audio.PlayOneShot(_audio.clip);
+            PlayNote();
+    }
+
+    private void PlayNote()
+    {
+        _activeVoices.RemoveAll(a => a == null || !a.isPlaying);
+        if (_activeVoices.Count >= MaxVoices)
+        {
+            _activeVoices[0].Stop();
+            _activeVoices.RemoveAt(0);
+        }
+        _audio.PlayOneShot(_audio.clip);
+        _activeVoices.Add(_audio);
     }
 
     private void Release()
