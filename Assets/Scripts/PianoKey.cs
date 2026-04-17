@@ -39,7 +39,7 @@ public class PianoKey : MonoBehaviour
 
     [Tooltip("Optional: restrict triggers to a specific Unity layer (e.g. 'Hands'). " +
              "Set to 'Nothing' to accept contacts from any layer.")]
-    [SerializeField] private LayerMask contactLayers = ~0; // default: everything
+    [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
 
     // ── Internal state ─────────────────────────────────────────────────────────
     private Vector3 _restLocalPos;
