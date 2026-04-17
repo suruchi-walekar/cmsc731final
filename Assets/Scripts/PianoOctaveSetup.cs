@@ -93,13 +93,6 @@ public class PianoOctaveSetup : MonoBehaviour
             key.noteName = entry.noteName;
             key.semitonesFromC4 = entry.semitones;
 
-            var audioSource = child.GetComponent<AudioSource>();
-            if (audioSource != null)
-            {
-                audioSource.playOnAwake = false;
-                audioSource.volume = 0.75f;
-                audioSource.priority = 64;
-            }
 
             // Assign audio
             if (noteClips != null && noteClips.Length > 0)
