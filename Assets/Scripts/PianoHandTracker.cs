@@ -32,11 +32,11 @@ public class PianoHandTracker : MonoBehaviour
     // Fingertip BoneIds we care about
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
-        OVRSkeleton.BoneId.Hand_ThumbTip,
-        OVRSkeleton.BoneId.Hand_IndexTip,
-        OVRSkeleton.BoneId.Hand_MiddleTip,
-        OVRSkeleton.BoneId.Hand_RingTip,
-        OVRSkeleton.BoneId.Hand_PinkyTip,
+        OVRSkeleton.BoneId.Hand_Thumb3,
+        OVRSkeleton.BoneId.Hand_Index3,
+        OVRSkeleton.BoneId.Hand_Middle3,
+        OVRSkeleton.BoneId.Hand_Ring3,
+        OVRSkeleton.BoneId.Hand_Pinky3,
     };
 
     // All keys in the octave
