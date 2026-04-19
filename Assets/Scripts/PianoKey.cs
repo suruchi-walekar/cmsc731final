@@ -54,6 +54,7 @@ public class PianoKey : MonoBehaviour
     private int _fingertipContactCount;  // position-based contacts (PianoHandTracker)
     private AudioSource _audio;
     private BoxCollider _collider;
+    private Bounds _restBounds;
 
     // ── Unity lifecycle ────────────────────────────────────────────────────────
 
@@ -61,6 +62,7 @@ public class PianoKey : MonoBehaviour
     {
         _collider = GetComponent<BoxCollider>();
         _collider.isTrigger = true;
+        _restBounds = _collider.bounds;
 
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
@@ -180,6 +182,13 @@ public class PianoKey : MonoBehaviour
         var audio = GetComponent<AudioSource>();
         audio.clip = clip;
         audio.pitch = 1f;
+    }
+
+    public Bounds GetRestBounds() 
+    {
+        // If the piano moves in the scene, you might need to update this, 
+        // but for a stationary piano, caching once in Awake is fine.
+        return _restBounds; 
     }
 
     public bool IsPressed => _isPressed;

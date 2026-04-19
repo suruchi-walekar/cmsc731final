@@ -27,9 +27,9 @@ public class PianoHandTracker : MonoBehaviour
 
     [Header("Tuning")]
     [Tooltip("How far above the key surface (meters) to start detecting contact.")]
-    [SerializeField] private float hoverHeight = 0.02f;
+    [SerializeField] private float hoverHeight = 0.005f;
+    [SerializeField] private float horizontalMargin = 0.002f;
 
-    // Fingertip BoneIds we care about
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
         OVRSkeleton.BoneId.Hand_Thumb3,
@@ -81,20 +81,26 @@ public class PianoHandTracker : MonoBehaviour
         for (int fingerIdx = 0; fingerIdx < TipBones.Length; fingerIdx++)
         {
             OVRSkeleton.BoneId targetId = TipBones[fingerIdx];
-            Transform tipTransform = null;
+            Vector3 tipPos = Vector3.zero; // We will store the result here
+            bool foundBone = false;
 
             foreach (OVRBone bone in bones)
             {
                 if (bone.Id == targetId && bone.Transform != null)
                 {
-                    tipTransform = bone.Transform;
+                    // 1. Get the joint position
+                    Vector3 jointPos = bone.Transform.position;
+
+                    // 2. Calculate the virtual tip position (Joint + Offset)
+                    // Use 0.02f if your virtual hands look larger/longer than the real ones
+                    tipPos = jointPos + (bone.Transform.forward * 0.018f); 
+
+                    foundBone = true;
                     break;
                 }
             }
 
-            if (tipTransform == null) continue;
-
-            Vector3 tipPos = tipTransform.position;
+            if (!foundBone) continue;
             int fingertipId = handIndex * 10 + fingerIdx;
 
             if (!_previousContacts.TryGetValue(fingertipId, out HashSet<int> prevSet))
@@ -134,16 +140,20 @@ public class PianoHandTracker : MonoBehaviour
         Collider col = key.GetComponent<Collider>();
         if (col == null) return false;
 
-        Bounds b = col.bounds;
+        Bounds b = key.GetRestBounds();
 
-        // Check X and Z are within the key's footprint
-        if (tipPos.x < b.min.x || tipPos.x > b.max.x) return false;
-        if (tipPos.z < b.min.z || tipPos.z > b.max.z) return false;
+        float minX = b.min.x + horizontalMargin;
+        float maxX = b.max.x - horizontalMargin;
+        float minZ = b.min.z + horizontalMargin;
+        float maxZ = b.max.z - horizontalMargin;
 
-        // Check Y: fingertip must be at or just above the key surface, not below it
+        if (tipPos.x < minX || tipPos.x > maxX) return false;
+        if (tipPos.z < minZ || tipPos.z > maxZ) return false;
+
+        // 2. Vertical Check
         float keyTopY = b.max.y;
-        if (tipPos.y < b.min.y) return false;           // fingertip is below the key entirely
-        if (tipPos.y > keyTopY + hoverHeight) return false; // fingertip is too far above
+        if (tipPos.y > keyTopY + hoverHeight) return false; 
+        if (tipPos.y < keyTopY - 0.1f) return false;
 
         return true;
     }
