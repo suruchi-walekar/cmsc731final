@@ -66,6 +66,7 @@ public class PianoKey : MonoBehaviour
 
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
+        _audio.loop = false;
         _audio.spatialBlend = 1f;
         _audio.volume = 0.75f;
         _audio.priority = 64;
@@ -76,7 +77,6 @@ public class PianoKey : MonoBehaviour
 
     private void Update()
     {
-        // Smoothly animate between rest and pressed positions
         Vector3 target = _isPressed ? _pressedLocalPos : _restLocalPos;
         transform.localPosition = Vector3.Lerp(
             transform.localPosition, target, pressSpeed * Time.deltaTime);
