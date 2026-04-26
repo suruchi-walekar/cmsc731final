@@ -7,10 +7,6 @@ using UnityEngine;
 /// controller colliders can enter/exit it. When contact is detected from above,
 /// the key animates pressing down and plays its note.
 ///
-/// Audio options:
-///   - Assign a unique AudioClip to noteClip for full-quality per-key samples.
-///   - Or leave noteClip null and set semitonesFromC4 to use pitch-shifting from
-///     a single base clip assigned on the PianoOctave parent's PianoOctaveSetup.
 /// </summary>
 [RequireComponent(typeof(BoxCollider))]
 [RequireComponent(typeof(AudioSource))]
@@ -31,8 +27,12 @@ public class PianoKey : MonoBehaviour
     [Tooltip("How far the key travels downward when pressed (meters).")]
     [SerializeField] private float pressDepth = 0.008f;
 
+    [SerializeField] private float springStrength = 30f;
+    [SerializeField] [Range(0f, 1f)] private float damping = 0.85f;
+
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
     [SerializeField] private float pressSpeed = 18f;
+    [SerializeField] private float pressThreshold = 0.006f;
 
     [Tooltip("Minimum Y distance the contacting collider must be above the key top " +
              "surface to register as a press. Prevents accidental triggers from below.")]
@@ -42,26 +42,25 @@ public class PianoKey : MonoBehaviour
              "Set to 'Nothing' to accept contacts from any layer.")]
     [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
 
-    // ── Voice limiter (shared across all keys) ────────────────────────────────
+    // Voice limiter shared across all keys
     private static readonly List<AudioSource> _activeVoices = new List<AudioSource>();
     private const int MaxVoices = 16;
 
-    // ── Internal state ─────────────────────────────────────────────────────────
+    // Internal state
     private Vector3 _restLocalPos;
     private Vector3 _pressedLocalPos;
     private bool _isPressed;
-    private int _contactCount;           // physics trigger contacts
-    private int _fingertipContactCount;  // position-based contacts (PianoHandTracker)
+    // private int _contactCount;           // physics trigger contacts
+    // private int _fingertipContactCount;  // position-based contacts (PianoHandTracker)
     private AudioSource _audio;
     private BoxCollider _collider;
     private Bounds _restBounds;
-
-    // ── Unity lifecycle ────────────────────────────────────────────────────────
+    private Rigidbody _rb;
 
     private void Awake()
     {
         _collider = GetComponent<BoxCollider>();
-        _collider.isTrigger = true;
+        _collider.isTrigger = false;
         _restBounds = _collider.bounds;
 
         _audio = GetComponent<AudioSource>();
@@ -73,57 +72,86 @@ public class PianoKey : MonoBehaviour
 
         _restLocalPos = transform.localPosition;
         _pressedLocalPos = _restLocalPos - new Vector3(0f, pressDepth, 0f);
+
+        _rb = GetComponent<Rigidbody>();
+        if (_rb == null) {
+            gameObject.AddComponent<Rigidbody>();
+        }
+
+        _rb.useGravity = false;
+        _rb.isKinematic = false;
+        _rb.constraints = RigidbodyConstraints.FreezeAll & ~RigidbodyConstraints.FreezePositionY;
     }
 
-    private void Update()
-    {
-        Vector3 target = _isPressed ? _pressedLocalPos : _restLocalPos;
-        transform.localPosition = Vector3.Lerp(
-            transform.localPosition, target, pressSpeed * Time.deltaTime);
+    private void FixedUpdate() {
+        float displacement = _restLocalPos.y - transform.localPosition.y;
+        _rb.AddForce(Vector3.up * displacement * springStrength, ForceMode.force);
+
+        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
+
+        float travelDown = _restLocalPos.y - transform.localPosition.y;
+        if (!_isPressed && travelDown > pressThreshold) {
+            Press();
+        }
+        else if (_IsPressed && travelDown < pressThreshold * 0.5f) {
+            Release();
+        }
+
+        if (travelDown > pressDepth) {
+            Vector3 clamped = transform.localPosition;
+            clamped.y = _restLocalPos.y - pressDepth;
+            transform.localPosition = clamped;
+            _rb.linearVelocity = new Vector3(0f, Mathf.Max(0f, _rb.linearVelocity.y), 0f);
+        }
     }
 
-    // ── Trigger callbacks (physics capsules, real headset only) ───────────────
+    // private void Update()
+    // {
+    //     Vector3 target = _isPressed ? _pressedLocalPos : _restLocalPos;
+    //     transform.localPosition = Vector3.Lerp(
+    //         transform.localPosition, target, pressSpeed * Time.deltaTime);
+    // }
+
+    // Trigger callbacks, physics capsules, real headset only
 
     // Set to true by PianoHandTracker so physics contacts are ignored when the
     // position-based tracker is already handling input.
-    [System.NonSerialized] public bool UseTrackerOnly = false;
+    // [System.NonSerialized] public bool UseTrackerOnly = false;
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (UseTrackerOnly) return;
-        if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
+    // private void OnTriggerEnter(Collider other)
+    // {
+    //     if (UseTrackerOnly) return;
+    //     if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
 
-        float keyTopY = transform.position.y + _collider.bounds.extents.y;
-        if (other.transform.position.y < keyTopY - aboveThreshold) return;
+    //     float keyTopY = transform.position.y + _collider.bounds.extents.y;
+    //     if (other.transform.position.y < keyTopY - aboveThreshold) return;
 
-        _contactCount++;
-        UpdatePressedState();
-    }
+    //     _contactCount++;
+    //     UpdatePressedState();
+    // }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (UseTrackerOnly) return;
-        if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
+    // private void OnTriggerExit(Collider other)
+    // {
+    //     if (UseTrackerOnly) return;
+    //     if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
 
-        _contactCount = Mathf.Max(0, _contactCount - 1);
-        UpdatePressedState();
-    }
+    //     _contactCount = Mathf.Max(0, _contactCount - 1);
+    //     UpdatePressedState();
+    // }
 
     /// <summary>
     /// Called by PianoHandTracker each frame with fingertip position data.
     /// touching=true when the fingertip is inside the key's press zone.
     /// </summary>
-    public void SetFingertipContact(int fingertipId, bool touching)
-    {
-        if (touching)
-            _fingertipContactCount++;
-        else
-            _fingertipContactCount = Mathf.Max(0, _fingertipContactCount - 1);
+    // public void SetFingertipContact(int fingertipId, bool touching)
+    // {
+    //     if (touching)
+    //         _fingertipContactCount++;
+    //     else
+    //         _fingertipContactCount = Mathf.Max(0, _fingertipContactCount - 1);
 
-        UpdatePressedState();
-    }
-
-    // ── Press / Release ────────────────────────────────────────────────────────
+    //     UpdatePressedState();
+    // }
 
     private void Press()
     {
@@ -152,14 +180,12 @@ public class PianoKey : MonoBehaviour
         // Note continues to ring; call _audio.Stop() here for an abrupt cutoff.
     }
 
-    private void UpdatePressedState()
-    {
-        bool shouldBePressed = _contactCount > 0 || _fingertipContactCount > 0;
-        if (shouldBePressed && !_isPressed) Press();
-        else if (!shouldBePressed && _isPressed) Release();
-    }
-
-    // ── Public API (for PianoOctaveSetup and external scripts) ────────────────
+    // private void UpdatePressedState()
+    // {
+    //     bool shouldBePressed = _contactCount > 0 || _fingertipContactCount > 0;
+    //     if (shouldBePressed && !_isPressed) Press();
+    //     else if (!shouldBePressed && _isPressed) Release();
+    // }
 
     /// <summary>
     /// Assign a base audio clip and recalculate pitch from semitonesFromC4.
@@ -186,8 +212,6 @@ public class PianoKey : MonoBehaviour
 
     public Bounds GetRestBounds() 
     {
-        // If the piano moves in the scene, you might need to update this, 
-        // but for a stationary piano, caching once in Awake is fine.
         return _restBounds; 
     }
 

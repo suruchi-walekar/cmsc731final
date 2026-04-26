@@ -30,6 +30,9 @@ public class PianoHandTracker : MonoBehaviour
     [SerializeField] private float hoverHeight = 0.005f;
     [SerializeField] private float horizontalMargin = 0.002f;
 
+    [SerializeField] private float forceMultiplier = 80f;
+    [SerializeField] private float minDownwardVelocity = 0.01f;
+
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
         OVRSkeleton.BoneId.Hand_Thumb3,
@@ -42,9 +45,11 @@ public class PianoHandTracker : MonoBehaviour
     // All keys in the octave
     private PianoKey[] _keys;
 
+    private Dictionary<int, Vector3> _lastTipPositions = new Dictionary<int, Vector3>();
+
     // Track previous frame's contact state so we only call SetFingertipContact on changes
     // Key: unique fingertip id (hand * 10 + fingerIndex), Value: set of key indices in contact
-    private Dictionary<int, HashSet<int>> _previousContacts = new Dictionary<int, HashSet<int>>();
+    // private Dictionary<int, HashSet<int>> _previousContacts = new Dictionary<int, HashSet<int>>();
 
     private void Start()
     {
@@ -53,8 +58,13 @@ public class PianoHandTracker : MonoBehaviour
             _keys = pianoOctave.GetComponentsInChildren<PianoKey>();
             // This tracker owns all key input — disable physics trigger callbacks
             // on the keys so they don't double-fire on a real headset.
-            foreach (PianoKey key in _keys)
-                key.UseTrackerOnly = true;
+            // foreach (PianoKey key in _keys)
+            //     key.UseTrackerOnly = true;
+
+            _keyRigidbodies = new Rigidbody[_keys.Length];
+            for (int i = 0; i < _keys.Length; i++) {
+                _keyRigidbodies[i] = _keys[i].GetComponent<Rigidbody>();
+            }
         }
         else
         {
@@ -103,35 +113,54 @@ public class PianoHandTracker : MonoBehaviour
             if (!foundBone) continue;
             int fingertipId = handIndex * 10 + fingerIdx;
 
-            if (!_previousContacts.TryGetValue(fingertipId, out HashSet<int> prevSet))
-            {
-                prevSet = new HashSet<int>();
-                _previousContacts[fingertipId] = prevSet;
+            Vector3 velocity = Vector3.zero;
+            if (_lastTipPositions.TryGetValue(fingertipId, out Vector3 lastPos)) {
+                velocity = (tipPos - lastPos) / Time.deltaTime;
             }
+            _lastTipPositions[fingertipId] = tipPos;
 
-            HashSet<int> currentSet = new HashSet<int>();
-
+            if (velocity.y < -minDownwardVelocity)
+{
             for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
-            {
-                if (IsInsidePressZone(_keys[keyIdx], tipPos))
-                    currentSet.Add(keyIdx);
+                {
+                    if (IsInsidePressZone(_keys[keyIdx], tipPos))
+                    {
+                        Rigidbody rb = _keyRigidbodies[keyIdx];
+                        if (rb != null)
+                            rb.AddForce(Vector3.down * Mathf.Abs(velocity.y) * forceMultiplier, ForceMode.Impulse);
+                    }
+                }
             }
 
-            // Notify keys that gained contact this frame
-            foreach (int keyIdx in currentSet)
-            {
-                if (!prevSet.Contains(keyIdx))
-                    _keys[keyIdx].SetFingertipContact(fingertipId, touching: true);
-            }
+            // if (!_previousContacts.TryGetValue(fingertipId, out HashSet<int> prevSet))
+            // {
+            //     prevSet = new HashSet<int>();
+            //     _previousContacts[fingertipId] = prevSet;
+            // }
 
-            // Notify keys that lost contact this frame
-            foreach (int keyIdx in prevSet)
-            {
-                if (!currentSet.Contains(keyIdx))
-                    _keys[keyIdx].SetFingertipContact(fingertipId, touching: false);
-            }
+            // HashSet<int> currentSet = new HashSet<int>();
 
-            _previousContacts[fingertipId] = currentSet;
+            // for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
+            // {
+            //     if (IsInsidePressZone(_keys[keyIdx], tipPos))
+            //         currentSet.Add(keyIdx);
+            // }
+
+            // // Notify keys that gained contact this frame
+            // foreach (int keyIdx in currentSet)
+            // {
+            //     if (!prevSet.Contains(keyIdx))
+            //         _keys[keyIdx].SetFingertipContact(fingertipId, touching: true);
+            // }
+
+            // // Notify keys that lost contact this frame
+            // foreach (int keyIdx in prevSet)
+            // {
+            //     if (!currentSet.Contains(keyIdx))
+            //         _keys[keyIdx].SetFingertipContact(fingertipId, touching: false);
+            // }
+
+            // _previousContacts[fingertipId] = currentSet;
         }
     }
 
