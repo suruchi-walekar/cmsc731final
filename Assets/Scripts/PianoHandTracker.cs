@@ -33,6 +33,8 @@ public class PianoHandTracker : MonoBehaviour
     [SerializeField] private float forceMultiplier = 80f;
     [SerializeField] private float minDownwardVelocity = 0.01f;
 
+    private Rigidbody[] _keyRigidbodies;
+
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
         OVRSkeleton.BoneId.Hand_Thumb3,

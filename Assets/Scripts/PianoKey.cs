@@ -31,16 +31,16 @@ public class PianoKey : MonoBehaviour
     [SerializeField] [Range(0f, 1f)] private float damping = 0.85f;
 
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
-    [SerializeField] private float pressSpeed = 18f;
+    // [SerializeField] private float pressSpeed = 18f;
     [SerializeField] private float pressThreshold = 0.006f;
 
     [Tooltip("Minimum Y distance the contacting collider must be above the key top " +
              "surface to register as a press. Prevents accidental triggers from below.")]
-    [SerializeField] private float aboveThreshold = 0.003f;
+    // [SerializeField] private float aboveThreshold = 0.003f;
 
-    [Tooltip("Optional: restrict triggers to a specific Unity layer (e.g. 'Hands'). " +
-             "Set to 'Nothing' to accept contacts from any layer.")]
-    [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
+    // [Tooltip("Optional: restrict triggers to a specific Unity layer (e.g. 'Hands'). " +
+    //          "Set to 'Nothing' to accept contacts from any layer.")]
+    // [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
 
     // Voice limiter shared across all keys
     private static readonly List<AudioSource> _activeVoices = new List<AudioSource>();
@@ -85,7 +85,7 @@ public class PianoKey : MonoBehaviour
 
     private void FixedUpdate() {
         float displacement = _restLocalPos.y - transform.localPosition.y;
-        _rb.AddForce(Vector3.up * displacement * springStrength, ForceMode.force);
+        _rb.AddForce(Vector3.up * displacement * springStrength, ForceMode.Force);
 
         _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
 
@@ -93,7 +93,7 @@ public class PianoKey : MonoBehaviour
         if (!_isPressed && travelDown > pressThreshold) {
             Press();
         }
-        else if (_IsPressed && travelDown < pressThreshold * 0.5f) {
+        else if (_isPressed && travelDown < pressThreshold * 0.5f) {
             Release();
         }
 
