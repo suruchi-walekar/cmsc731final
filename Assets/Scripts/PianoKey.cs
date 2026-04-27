@@ -29,7 +29,8 @@ public class PianoKey : MonoBehaviour
     [SerializeField] private float pressDepth = 0.006f;
 
     [SerializeField] private float springStrength = 80f;
-    [SerializeField] [Range(0f, 1f)] private float damping = 0.75f;
+    [SerializeField] [Range(0f, 1f)] private float damping = 0.25f;
+    [SerializeField] [Range(0f, 1f)] private float returnDamping = 0.025f;
 
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
     // [SerializeField] private float pressSpeed = 18f;
@@ -118,7 +119,8 @@ public class PianoKey : MonoBehaviour
 
         // float displacement = _restLocalPos.y - transform.localPosition.y;
         _rb.AddForce(Vector3.up * travelDown * springStrength, ForceMode.Force);
-        float frameDamping = Mathf.Pow(damping, Time.fixedDeltaTime * 50f);
+        float activeDamping = _rb.linearVelocity.y < 0f ? (1f - damping) : (1f - returnDamping);
+        float frameDamping = Mathf.Pow(activeDamping, Time.fixedDeltaTime * 50f);
         _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * frameDamping, 0f);
         // _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
 

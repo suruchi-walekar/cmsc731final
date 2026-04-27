@@ -628,7 +628,8 @@ MonoBehaviour:
   semitonesFromC4: 7
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &499298094
 AudioSource:
@@ -858,7 +859,8 @@ MonoBehaviour:
   semitonesFromC4: 6
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &573245940
 AudioSource:
@@ -1088,7 +1090,8 @@ MonoBehaviour:
   semitonesFromC4: 9
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &653000443
 AudioSource:
@@ -1318,7 +1321,8 @@ MonoBehaviour:
   semitonesFromC4: 11
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &683990330
 AudioSource:
@@ -1638,7 +1642,8 @@ MonoBehaviour:
   semitonesFromC4: 10
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &822320693
 AudioSource:
@@ -1949,7 +1954,8 @@ MonoBehaviour:
   semitonesFromC4: 4
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &919843873
 AudioSource:
@@ -2179,7 +2185,8 @@ MonoBehaviour:
   semitonesFromC4: 5
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &946922338
 AudioSource:
@@ -2686,7 +2693,8 @@ MonoBehaviour:
   semitonesFromC4: 12
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1321037793
 AudioSource:
@@ -2916,7 +2924,8 @@ MonoBehaviour:
   semitonesFromC4: 2
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1337387112
 AudioSource:
@@ -3146,7 +3155,8 @@ MonoBehaviour:
   semitonesFromC4: 0
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1396154558
 AudioSource:
@@ -3376,7 +3386,8 @@ MonoBehaviour:
   semitonesFromC4: 8
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1417844506
 AudioSource:
@@ -3606,7 +3617,8 @@ MonoBehaviour:
   semitonesFromC4: 1
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1496475269
 AudioSource:
@@ -4242,7 +4254,8 @@ MonoBehaviour:
   semitonesFromC4: 3
   pressDepth: 0.008
   springStrength: 30
-  damping: 0.85
+  damping: 0.25
+  returnDamping: 0.025
   pressThreshold: 0.006
 --- !u!82 &1961720881
 AudioSource:
