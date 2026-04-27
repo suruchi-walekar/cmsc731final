@@ -125,8 +125,8 @@ public class PianoHandTracker : MonoBehaviour
             _lastTipPositions[fingertipId] = tipPos;
 
             if (velocity.y < -minDownwardVelocity)
-{
-            for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
+            {
+                for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
                 {
                     if (IsInsidePressZone(_keys[keyIdx], tipPos))
                     {

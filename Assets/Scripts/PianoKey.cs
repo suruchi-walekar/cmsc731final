@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,6 +35,18 @@ public class PianoKey : MonoBehaviour
     // [SerializeField] private float pressSpeed = 18f;
     [SerializeField] private float pressThreshold = 0.006f;
 
+    [Header("Velocity → Volume")]
+    [Tooltip("Key downward speed (m/s) that maps to minimum volume.")]
+    [SerializeField] private float minPressVelocity = 0.02f;
+    [Tooltip("Key downward speed (m/s) that maps to maximum volume.")]
+    [SerializeField] private float maxPressVelocity = 0.6f;
+    [Tooltip("Volume when the key is pressed at minimum speed.")]
+    [SerializeField] [Range(0f, 1f)] private float minVolume = 0.15f;
+
+    [Header("Sustain")]
+    [Tooltip("Seconds for the note to fade to silence after the key is released.")]
+    [SerializeField] private float sustainReleaseTime = 1.5f;
+
     [Tooltip("Minimum Y distance the contacting collider must be above the key top " +
              "surface to register as a press. Prevents accidental triggers from below.")]
     // [SerializeField] private float aboveThreshold = 0.003f;
@@ -56,6 +69,8 @@ public class PianoKey : MonoBehaviour
     private BoxCollider _collider;
     private Bounds _restBounds;
     private Rigidbody _rb;
+    private Coroutine _fadeCoroutine;
+    private float _pressVolume = 1f;
 
     private void Start() {
         _restLocalPos = transform.localPosition;
@@ -72,7 +87,7 @@ public class PianoKey : MonoBehaviour
         _audio.playOnAwake = false;
         _audio.loop = false;
         _audio.spatialBlend = 1f;
-        _audio.volume = 0.75f;
+        _audio.volume = 1f;
         _audio.priority = 64;
 
         _rb = GetComponent<Rigidbody>();
@@ -115,7 +130,7 @@ public class PianoKey : MonoBehaviour
         }
 
         if (!_isPressed && travelDown > pressThreshold) {
-            Press();
+            Press(Mathf.Abs(_rb.linearVelocity.y));
         }
         else if (_isPressed && travelDown < pressThreshold * 0.5f) {
             Release();
@@ -170,31 +185,58 @@ public class PianoKey : MonoBehaviour
     //     UpdatePressedState();
     // }
 
-    private void Press()
+    private void Press(float pressSpeed = 0f)
     {
         if (_isPressed) return;
         _isPressed = true;
 
         if (_audio.clip != null)
-            PlayNote();
+            PlayNote(pressSpeed);
     }
 
-    private void PlayNote()
+    private void PlayNote(float pressSpeed)
     {
+        float t = Mathf.InverseLerp(minPressVelocity, maxPressVelocity, pressSpeed);
+        _pressVolume = Mathf.Lerp(minVolume, 1f, t);
+
+        if (_fadeCoroutine != null)
+        {
+            StopCoroutine(_fadeCoroutine);
+            _fadeCoroutine = null;
+        }
+        _audio.volume = _pressVolume;
+
         _activeVoices.RemoveAll(a => a == null || !a.isPlaying);
+        _activeVoices.Remove(_audio);
         if (_activeVoices.Count >= MaxVoices)
         {
             _activeVoices[0].Stop();
             _activeVoices.RemoveAt(0);
         }
-        _audio.PlayOneShot(_audio.clip);
+        _audio.Play();
         _activeVoices.Add(_audio);
     }
 
     private void Release()
     {
         _isPressed = false;
-        // Note continues to ring; call _audio.Stop() here for an abrupt cutoff.
+        if (_audio.isPlaying && _fadeCoroutine == null)
+            _fadeCoroutine = StartCoroutine(FadeOut());
+    }
+
+    private IEnumerator FadeOut()
+    {
+        float startVolume = _audio.volume;
+        float elapsed = 0f;
+        while (elapsed < sustainReleaseTime)
+        {
+            elapsed += Time.deltaTime;
+            _audio.volume = Mathf.Lerp(startVolume, 0f, elapsed / sustainReleaseTime);
+            yield return null;
+        }
+        _audio.Stop();
+        _audio.volume = _pressVolume;
+        _fadeCoroutine = null;
     }
 
     // private void UpdatePressedState()
