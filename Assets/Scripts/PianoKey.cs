@@ -25,9 +25,9 @@ public class PianoKey : MonoBehaviour
 
     [Header("Key Feel")]
     [Tooltip("How far the key travels downward when pressed (meters).")]
-    [SerializeField] private float pressDepth = 0.001f;
+    [SerializeField] private float pressDepth = 0.006f;
 
-    [SerializeField] private float springStrength = 30f;
+    [SerializeField] private float springStrength = 80f;
     [SerializeField] [Range(0f, 1f)] private float damping = 0.75f;
 
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
@@ -58,6 +58,8 @@ public class PianoKey : MonoBehaviour
     private Rigidbody _rb;
 
     private void Start() {
+        _restLocalPos = transform.localPosition;
+        _pressedLocalPos = _restLocalPos - new Vector3(0f, pressDepth, 0f);
         _restBounds = _collider.bounds;
     } 
 
@@ -73,9 +75,6 @@ public class PianoKey : MonoBehaviour
         _audio.volume = 0.75f;
         _audio.priority = 64;
 
-        _restLocalPos = transform.localPosition;
-        _pressedLocalPos = _restLocalPos - new Vector3(0f, pressDepth, 0f);
-
         _rb = GetComponent<Rigidbody>();
         if (_rb == null) {
             _rb = gameObject.AddComponent<Rigidbody>();
@@ -88,6 +87,12 @@ public class PianoKey : MonoBehaviour
 
     private void FixedUpdate() {
 
+        Vector3 pos = transform.localPosition;
+        pos.x = _restLocalPos.x;
+        pos.z = _restLocalPos.z;
+        pos.y = Mathf.Clamp(pos.y, _restLocalPos.y - pressDepth, _restLocalPos.y);
+        transform.localPosition = pos;
+
         float travelDown = _restLocalPos.y - transform.localPosition.y;
         if (travelDown > pressDepth) {
             Vector3 clamped = transform.localPosition;
@@ -98,7 +103,9 @@ public class PianoKey : MonoBehaviour
 
         // float displacement = _restLocalPos.y - transform.localPosition.y;
         _rb.AddForce(Vector3.up * travelDown * springStrength, ForceMode.Force);
-        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
+        float frameDamping = Mathf.Pow(damping, Time.fixedDeltaTime * 50f);
+        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * frameDamping, 0f);
+        // _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
 
         if (travelDown < 0f) {
             Vector3 clamped = transform.localPosition;
