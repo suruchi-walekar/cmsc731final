@@ -33,7 +33,6 @@ public class PianoKey : MonoBehaviour
     [SerializeField] [Range(0f, 1f)] private float returnDamping = 0.025f;
 
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
-    // [SerializeField] private float pressSpeed = 18f;
     [SerializeField] private float pressThreshold = 0.006f;
 
     [Header("Velocity → Volume")]
@@ -48,24 +47,11 @@ public class PianoKey : MonoBehaviour
     [Tooltip("Seconds for the note to fade to silence after the key is released.")]
     [SerializeField] private float sustainReleaseTime = 1.5f;
 
-    [Tooltip("Minimum Y distance the contacting collider must be above the key top " +
-             "surface to register as a press. Prevents accidental triggers from below.")]
-    // [SerializeField] private float aboveThreshold = 0.003f;
-
-    // [Tooltip("Optional: restrict triggers to a specific Unity layer (e.g. 'Hands'). " +
-    //          "Set to 'Nothing' to accept contacts from any layer.")]
-    // [SerializeField] private LayerMask contactLayers = 1 << 3; // default: Hands layer only
-
-    // Voice limiter shared across all keys
     private static readonly List<AudioSource> _activeVoices = new List<AudioSource>();
     private const int MaxVoices = 16;
-
-    // Internal state
     private Vector3 _restLocalPos;
     private Vector3 _pressedLocalPos;
     private bool _isPressed;
-    // private int _contactCount;           // physics trigger contacts
-    // private int _fingertipContactCount;  // position-based contacts (PianoHandTracker)
     private AudioSource _audio;
     private BoxCollider _collider;
     private Bounds _restBounds;
@@ -110,19 +96,14 @@ public class PianoKey : MonoBehaviour
         transform.localPosition = pos;
 
         float travelDown = _restLocalPos.y - transform.localPosition.y;
-        if (travelDown > pressDepth) {
-            Vector3 clamped = transform.localPosition;
-            clamped.y = _restLocalPos.y - pressDepth;
-            transform.localPosition = clamped;
+        if (travelDown >= pressDepth) {
             _rb.linearVelocity = new Vector3(0f, Mathf.Max(0f, _rb.linearVelocity.y), 0f);
         }
 
-        // float displacement = _restLocalPos.y - transform.localPosition.y;
         _rb.AddForce(Vector3.up * travelDown * springStrength, ForceMode.Force);
         float activeDamping = _rb.linearVelocity.y < 0f ? (1f - damping) : (1f - returnDamping);
         float frameDamping = Mathf.Pow(activeDamping, Time.fixedDeltaTime * 50f);
         _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * frameDamping, 0f);
-        // _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
 
         if (travelDown < 0f) {
             Vector3 clamped = transform.localPosition;
@@ -138,54 +119,6 @@ public class PianoKey : MonoBehaviour
             Release();
         }
     }
-
-    // private void Update()
-    // {
-    //     Vector3 target = _isPressed ? _pressedLocalPos : _restLocalPos;
-    //     transform.localPosition = Vector3.Lerp(
-    //         transform.localPosition, target, pressSpeed * Time.deltaTime);
-    // }
-
-    // Trigger callbacks, physics capsules, real headset only
-
-    // Set to true by PianoHandTracker so physics contacts are ignored when the
-    // position-based tracker is already handling input.
-    // [System.NonSerialized] public bool UseTrackerOnly = false;
-
-    // private void OnTriggerEnter(Collider other)
-    // {
-    //     if (UseTrackerOnly) return;
-    //     if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
-
-    //     float keyTopY = transform.position.y + _collider.bounds.extents.y;
-    //     if (other.transform.position.y < keyTopY - aboveThreshold) return;
-
-    //     _contactCount++;
-    //     UpdatePressedState();
-    // }
-
-    // private void OnTriggerExit(Collider other)
-    // {
-    //     if (UseTrackerOnly) return;
-    //     if ((contactLayers.value & (1 << other.gameObject.layer)) == 0) return;
-
-    //     _contactCount = Mathf.Max(0, _contactCount - 1);
-    //     UpdatePressedState();
-    // }
-
-    /// <summary>
-    /// Called by PianoHandTracker each frame with fingertip position data.
-    /// touching=true when the fingertip is inside the key's press zone.
-    /// </summary>
-    // public void SetFingertipContact(int fingertipId, bool touching)
-    // {
-    //     if (touching)
-    //         _fingertipContactCount++;
-    //     else
-    //         _fingertipContactCount = Mathf.Max(0, _fingertipContactCount - 1);
-
-    //     UpdatePressedState();
-    // }
 
     private void Press(float pressSpeed = 0f)
     {
@@ -240,13 +173,6 @@ public class PianoKey : MonoBehaviour
         _audio.volume = _pressVolume;
         _fadeCoroutine = null;
     }
-
-    // private void UpdatePressedState()
-    // {
-    //     bool shouldBePressed = _contactCount > 0 || _fingertipContactCount > 0;
-    //     if (shouldBePressed && !_isPressed) Press();
-    //     else if (!shouldBePressed && _isPressed) Release();
-    // }
 
     /// <summary>
     /// Assign a base audio clip and recalculate pitch from semitonesFromC4.
