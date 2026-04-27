@@ -606,7 +606,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.017479997, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -627,11 +627,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 7
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &499298094
 AudioSource:
   m_ObjectHideFlags: 0
@@ -759,8 +757,8 @@ Transform:
   m_GameObject: {fileID: 573245934}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.00798, y: 0.0074999332, z: 0.0016400218}
-  m_LocalScale: {x: 0.01, y: 0.005, z: 0.034}
+  m_LocalPosition: {x: 0.0125, y: 0.002, z: 0.0016400218}
+  m_LocalScale: {x: 0.007, y: 0.005, z: 0.034}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -859,11 +857,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 6
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &573245940
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1069,8 +1065,8 @@ Transform:
   m_GameObject: {fileID: 653000437}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03648, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: 0.0282, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -1091,11 +1087,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 9
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &653000443
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1301,8 +1295,8 @@ Transform:
   m_GameObject: {fileID: 683990324}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05548, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: 0.0394, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -1323,11 +1317,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 11
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &683990330
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1451,7 +1443,7 @@ Transform:
   m_GameObject: {fileID: 702544369}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.05852, y: 1.5025, z: 0.75736}
+  m_LocalPosition: {x: 0.05852, y: 1.394, z: 0.75736}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1545,8 +1537,8 @@ Transform:
   m_GameObject: {fileID: 822320687}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.045980003, y: 0.0074999332, z: 0.0016400218}
-  m_LocalScale: {x: 0.01, y: 0.005, z: 0.034}
+  m_LocalPosition: {x: 0.0334, y: 0.002, z: 0.0016400218}
+  m_LocalScale: {x: 0.007, y: 0.005, z: 0.034}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -1645,11 +1637,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 10
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &822320693
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1936,8 +1926,8 @@ Transform:
   m_GameObject: {fileID: 919843867}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.020520002, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: -0.0045, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -1958,11 +1948,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 4
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &919843873
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2168,8 +2156,8 @@ Transform:
   m_GameObject: {fileID: 946922332}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0015200004, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: 0.0066, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -2190,11 +2178,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 5
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &946922338
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2677,8 +2663,8 @@ Transform:
   m_GameObject: {fileID: 1321037787}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.07448, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: 0.0501, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -2699,11 +2685,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 12
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1321037793
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2909,8 +2893,8 @@ Transform:
   m_GameObject: {fileID: 1337387106}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.039520003, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: -0.0156, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -2931,11 +2915,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 2
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1337387112
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3141,8 +3123,8 @@ Transform:
   m_GameObject: {fileID: 1396154552}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.05852, y: -0.0025000572, z: -0.0073599815}
-  m_LocalScale: {x: 0.018, y: 0.005, z: 0.054}
+  m_LocalPosition: {x: -0.0271, y: -0.0025000572, z: -0.0073599815}
+  m_LocalScale: {x: 0.01, y: 0.005, z: 0.054}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -3163,11 +3145,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 0
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1396154558
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3295,8 +3275,8 @@ Transform:
   m_GameObject: {fileID: 1417844500}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.026980001, y: 0.0074999332, z: 0.0016400218}
-  m_LocalScale: {x: 0.01, y: 0.005, z: 0.034}
+  m_LocalPosition: {x: 0.0229, y: 0.002, z: 0.0016400218}
+  m_LocalScale: {x: 0.007, y: 0.005, z: 0.034}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -3395,11 +3375,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 8
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1417844506
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3527,8 +3505,8 @@ Transform:
   m_GameObject: {fileID: 1496475263}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.04902, y: 0.0074999332, z: 0.0016400218}
-  m_LocalScale: {x: 0.01, y: 0.005, z: 0.034}
+  m_LocalPosition: {x: -0.0213, y: 0.002, z: 0.0016400218}
+  m_LocalScale: {x: 0.007, y: 0.005, z: 0.034}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -3627,11 +3605,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 1
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1496475269
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3832,6 +3808,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: _trackingOriginType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      propertyPath: _enableDynamicResolution
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
@@ -4096,7 +4076,7 @@ Transform:
   m_GameObject: {fileID: 1810110927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.08246, y: 1.4674999, z: 0.73528004}
+  m_LocalPosition: {x: 0.08246, y: 1.3675, z: 0.73528004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4129,6 +4109,8 @@ MonoBehaviour:
   pianoOctave: {fileID: 702544369}
   hoverHeight: 0.02
   horizontalMargin: 0.002
+  forceMultiplier: 80
+  minDownwardVelocity: 0.01
 --- !u!1 &1961720875
 GameObject:
   m_ObjectHideFlags: 0
@@ -4159,8 +4141,8 @@ Transform:
   m_GameObject: {fileID: 1961720875}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.03002, y: 0.0074999332, z: 0.0016400218}
-  m_LocalScale: {x: 0.01, y: 0.005, z: 0.034}
+  m_LocalPosition: {x: -0.0091, y: 0.002, z: 0.0016400218}
+  m_LocalScale: {x: 0.007, y: 0.005, z: 0.034}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 702544370}
@@ -4259,11 +4241,9 @@ MonoBehaviour:
   noteClip: {fileID: 0}
   semitonesFromC4: 3
   pressDepth: 0.008
-  pressSpeed: 18
-  aboveThreshold: 0.003
-  contactLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  springStrength: 30
+  damping: 0.85
+  pressThreshold: 0.006
 --- !u!82 &1961720881
 AudioSource:
   m_ObjectHideFlags: 0
