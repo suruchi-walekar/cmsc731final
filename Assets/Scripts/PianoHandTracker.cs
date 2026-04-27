@@ -136,36 +136,6 @@ public class PianoHandTracker : MonoBehaviour
                     }
                 }
             }
-
-            // if (!_previousContacts.TryGetValue(fingertipId, out HashSet<int> prevSet))
-            // {
-            //     prevSet = new HashSet<int>();
-            //     _previousContacts[fingertipId] = prevSet;
-            // }
-
-            // HashSet<int> currentSet = new HashSet<int>();
-
-            // for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
-            // {
-            //     if (IsInsidePressZone(_keys[keyIdx], tipPos))
-            //         currentSet.Add(keyIdx);
-            // }
-
-            // // Notify keys that gained contact this frame
-            // foreach (int keyIdx in currentSet)
-            // {
-            //     if (!prevSet.Contains(keyIdx))
-            //         _keys[keyIdx].SetFingertipContact(fingertipId, touching: true);
-            // }
-
-            // // Notify keys that lost contact this frame
-            // foreach (int keyIdx in prevSet)
-            // {
-            //     if (!currentSet.Contains(keyIdx))
-            //         _keys[keyIdx].SetFingertipContact(fingertipId, touching: false);
-            // }
-
-            // _previousContacts[fingertipId] = currentSet;
         }
     }
 
