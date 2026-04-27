@@ -25,10 +25,10 @@ public class PianoKey : MonoBehaviour
 
     [Header("Key Feel")]
     [Tooltip("How far the key travels downward when pressed (meters).")]
-    [SerializeField] private float pressDepth = 0.008f;
+    [SerializeField] private float pressDepth = 0.001f;
 
     [SerializeField] private float springStrength = 30f;
-    [SerializeField] [Range(0f, 1f)] private float damping = 0.85f;
+    [SerializeField] [Range(0f, 1f)] private float damping = 0.75f;
 
     [Tooltip("Speed of the press/release animation (higher = snappier).")]
     // [SerializeField] private float pressSpeed = 18f;
@@ -57,11 +57,14 @@ public class PianoKey : MonoBehaviour
     private Bounds _restBounds;
     private Rigidbody _rb;
 
+    private void Start() {
+        _restBounds = _collider.bounds;
+    } 
+
     private void Awake()
     {
         _collider = GetComponent<BoxCollider>();
         _collider.isTrigger = false;
-        _restBounds = _collider.bounds;
 
         _audio = GetComponent<AudioSource>();
         _audio.playOnAwake = false;
@@ -75,7 +78,7 @@ public class PianoKey : MonoBehaviour
 
         _rb = GetComponent<Rigidbody>();
         if (_rb == null) {
-            gameObject.AddComponent<Rigidbody>();
+            _rb = gameObject.AddComponent<Rigidbody>();
         }
 
         _rb.useGravity = false;
@@ -84,24 +87,31 @@ public class PianoKey : MonoBehaviour
     }
 
     private void FixedUpdate() {
-        float displacement = _restLocalPos.y - transform.localPosition.y;
-        _rb.AddForce(Vector3.up * displacement * springStrength, ForceMode.Force);
-
-        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
 
         float travelDown = _restLocalPos.y - transform.localPosition.y;
-        if (!_isPressed && travelDown > pressThreshold) {
-            Press();
-        }
-        else if (_isPressed && travelDown < pressThreshold * 0.5f) {
-            Release();
-        }
-
         if (travelDown > pressDepth) {
             Vector3 clamped = transform.localPosition;
             clamped.y = _restLocalPos.y - pressDepth;
             transform.localPosition = clamped;
             _rb.linearVelocity = new Vector3(0f, Mathf.Max(0f, _rb.linearVelocity.y), 0f);
+        }
+
+        // float displacement = _restLocalPos.y - transform.localPosition.y;
+        _rb.AddForce(Vector3.up * travelDown * springStrength, ForceMode.Force);
+        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * damping, 0f);
+
+        if (travelDown < 0f) {
+            Vector3 clamped = transform.localPosition;
+            clamped.y = _restLocalPos.y;
+            transform.localPosition = clamped;
+            _rb.linearVelocity = new Vector3(0f, Mathf.Min(0f, _rb.linearVelocity.y), 0f);
+        }
+
+        if (!_isPressed && travelDown > pressThreshold) {
+            Press();
+        }
+        else if (_isPressed && travelDown < pressThreshold * 0.5f) {
+            Release();
         }
     }
 

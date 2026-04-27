@@ -30,8 +30,8 @@ public class PianoHandTracker : MonoBehaviour
     [SerializeField] private float hoverHeight = 0.005f;
     [SerializeField] private float horizontalMargin = 0.002f;
 
-    [SerializeField] private float forceMultiplier = 80f;
-    [SerializeField] private float minDownwardVelocity = 0.01f;
+    [SerializeField] private float forceMultiplier = 4f;
+    [SerializeField] private float minDownwardVelocity = 0.05f;
 
     private Rigidbody[] _keyRigidbodies;
 
@@ -118,6 +118,9 @@ public class PianoHandTracker : MonoBehaviour
             Vector3 velocity = Vector3.zero;
             if (_lastTipPositions.TryGetValue(fingertipId, out Vector3 lastPos)) {
                 velocity = (tipPos - lastPos) / Time.deltaTime;
+                if (velocity.magnitude > 5f) {
+                    velocity = Vector3.zero;
+                }
             }
             _lastTipPositions[fingertipId] = tipPos;
 
@@ -129,7 +132,7 @@ public class PianoHandTracker : MonoBehaviour
                     {
                         Rigidbody rb = _keyRigidbodies[keyIdx];
                         if (rb != null)
-                            rb.AddForce(Vector3.down * Mathf.Abs(velocity.y) * forceMultiplier, ForceMode.Impulse);
+                            rb.AddForce(Vector3.down * Mathf.Abs(velocity.y) * forceMultiplier, ForceMode.Force);
                     }
                 }
             }
