@@ -49,24 +49,24 @@ public class PianoHandTracker : MonoBehaviour
 
     private Dictionary<int, Vector3> _lastTipPositions = new Dictionary<int, Vector3>();
 
-    // Track previous frame's contact state so we only call SetFingertipContact on changes
-    // Key: unique fingertip id (hand * 10 + fingerIndex), Value: set of key indices in contact
-    // private Dictionary<int, HashSet<int>> _previousContacts = new Dictionary<int, HashSet<int>>();
-
     private void Start()
     {
         if (pianoOctave != null)
         {
             _keys = pianoOctave.GetComponentsInChildren<PianoKey>();
-            // This tracker owns all key input — disable physics trigger callbacks
-            // on the keys so they don't double-fire on a real headset.
-            // foreach (PianoKey key in _keys)
-            //     key.UseTrackerOnly = true;
 
             _keyRigidbodies = new Rigidbody[_keys.Length];
             for (int i = 0; i < _keys.Length; i++) {
                 _keyRigidbodies[i] = _keys[i].GetComponent<Rigidbody>();
             }
+
+            // Prevent black keys from physically pushing white keys down
+            for (int i = 0; i < _keys.Length; i++)
+                for (int j = i + 1; j < _keys.Length; j++)
+                    Physics.IgnoreCollision(
+                        _keys[i].GetComponent<Collider>(),
+                        _keys[j].GetComponent<Collider>()
+                    );
         }
         else
         {
@@ -86,27 +86,21 @@ public class PianoHandTracker : MonoBehaviour
     {
         if (skeleton == null) return;
 
-        // OVRSkeleton.Bones is only populated once tracking is initialised
         IList<OVRBone> bones = skeleton.Bones;
         if (bones == null || bones.Count == 0) return;
 
         for (int fingerIdx = 0; fingerIdx < TipBones.Length; fingerIdx++)
         {
             OVRSkeleton.BoneId targetId = TipBones[fingerIdx];
-            Vector3 tipPos = Vector3.zero; // We will store the result here
+            Vector3 tipPos = Vector3.zero;
             bool foundBone = false;
 
             foreach (OVRBone bone in bones)
             {
                 if (bone.Id == targetId && bone.Transform != null)
                 {
-                    // 1. Get the joint position
                     Vector3 jointPos = bone.Transform.position;
-
-                    // 2. Calculate the virtual tip position (Joint + Offset)
-                    // Use 0.02f if your virtual hands look larger/longer than the real ones
                     tipPos = jointPos + (bone.Transform.forward * 0.018f); 
-
                     foundBone = true;
                     break;
                 }
@@ -154,7 +148,6 @@ public class PianoHandTracker : MonoBehaviour
         if (tipPos.x < minX || tipPos.x > maxX) return false;
         if (tipPos.z < minZ || tipPos.z > maxZ) return false;
 
-        // 2. Vertical Check
         float keyTopY = b.max.y;
         if (tipPos.y > keyTopY + hoverHeight) return false; 
         if (tipPos.y < keyTopY - 0.1f) return false;
