@@ -631,6 +631,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &499298094
 AudioSource:
   m_ObjectHideFlags: 0
@@ -862,6 +866,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &573245940
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1093,6 +1101,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &653000443
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1324,6 +1336,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &683990330
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1645,6 +1661,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &822320693
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1957,6 +1977,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &919843873
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2188,6 +2212,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &946922338
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2696,6 +2724,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1321037793
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2927,6 +2959,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1337387112
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3158,6 +3194,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1396154558
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3389,6 +3429,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1417844506
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3620,6 +3664,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1496475269
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3973,6 +4021,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2609c54f376cffc4da1ab9401cc1a36f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1719564374 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114428879332287356, guid: 835e735ca71bf78459fb2cababd74112, type: 3}
+  m_PrefabInstance: {fileID: 1719564363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb7623a8f0b49cf4dbaa40aea4d4be64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1805352610
 GameObject:
   m_ObjectHideFlags: 0
@@ -4072,6 +4131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1810110928}
+  - component: {fileID: 1810110929}
   m_Layer: 0
   m_Name: PianoTable
   m_TagString: Untagged
@@ -4099,6 +4159,22 @@ Transform:
   - {fileID: 1266475795}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810110929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810110927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c58a42c88ecbb46358b3fb19617ad2c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  pianoOctave: {fileID: 702544369}
+  leftHand: {fileID: 1719564374}
+  rightHand: {fileID: 1964602102}
+  grabReach: 0.25
 --- !u!1 &1819040737 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
@@ -4257,6 +4333,10 @@ MonoBehaviour:
   damping: 0.25
   returnDamping: 0.025
   pressThreshold: 0.006
+  minPressVelocity: 0.02
+  maxPressVelocity: 0.6
+  minVolume: 0.15
+  sustainReleaseTime: 1.5
 --- !u!82 &1961720881
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4354,6 +4434,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1964602102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114428879332287356, guid: 835e735ca71bf78459fb2cababd74112, type: 3}
+  m_PrefabInstance: {fileID: 1167138305}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb7623a8f0b49cf4dbaa40aea4d4be64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1985868317
 GameObject:
   m_ObjectHideFlags: 0
