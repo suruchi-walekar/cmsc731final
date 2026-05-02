@@ -26,9 +26,9 @@ public class PianoKey : MonoBehaviour
 
     [Header("Key Feel")]
     [Tooltip("How far the key travels downward when pressed (meters).")]
-    [SerializeField] private float pressDepth = 0.006f;
+    [SerializeField] private float pressDepth = 0.008f;
 
-    [SerializeField] private float springStrength = 80f;
+    [SerializeField] private float springStrength = 30f;
     [SerializeField] [Range(0f, 1f)] private float damping = 0.25f;
     [SerializeField] [Range(0f, 1f)] private float returnDamping = 0.025f;
 
@@ -58,6 +58,7 @@ public class PianoKey : MonoBehaviour
     private Rigidbody _rb;
     private Coroutine _fadeCoroutine;
     private float _pressVolume = 1f;
+    private float _lastAppliedForce = 0f;
 
     private void Start() {
         _restLocalPos = transform.localPosition;
@@ -89,6 +90,7 @@ public class PianoKey : MonoBehaviour
 
     private void FixedUpdate() {
 
+        // Hard clamp position — do this FIRST before anything else
         Vector3 pos = transform.localPosition;
         pos.x = _restLocalPos.x;
         pos.z = _restLocalPos.z;
@@ -96,28 +98,38 @@ public class PianoKey : MonoBehaviour
         transform.localPosition = pos;
 
         float travelDown = _restLocalPos.y - transform.localPosition.y;
-        if (travelDown >= pressDepth) {
-            _rb.linearVelocity = new Vector3(0f, Mathf.Max(0f, _rb.linearVelocity.y), 0f);
+
+        // If we've hit the bottom, kill all downward velocity immediately
+        if (travelDown >= pressDepth)
+        {
+            _rb.linearVelocity = Vector3.zero;
         }
 
+        // If we've gone above rest, kill all upward velocity and snap back
+        if (travelDown < 0f)
+        {
+            pos.y = _restLocalPos.y;
+            transform.localPosition = pos;
+            _rb.linearVelocity = Vector3.zero;
+        }
+
+        // Spring force back to rest
         _rb.AddForce(Vector3.up * travelDown * springStrength, ForceMode.Force);
+
+        // Hard cap on downward speed
+        if (_rb.linearVelocity.y < -0.02f)
+            _rb.linearVelocity = new Vector3(0f, -0.02f, 0f);
+
+        // Damping
         float activeDamping = _rb.linearVelocity.y < 0f ? (1f - damping) : (1f - returnDamping);
         float frameDamping = Mathf.Pow(activeDamping, Time.fixedDeltaTime * 50f);
         _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y * frameDamping, 0f);
 
-        if (travelDown < 0f) {
-            Vector3 clamped = transform.localPosition;
-            clamped.y = _restLocalPos.y;
-            transform.localPosition = clamped;
-            _rb.linearVelocity = new Vector3(0f, Mathf.Min(0f, _rb.linearVelocity.y), 0f);
-        }
-
-        if (!_isPressed && travelDown > pressThreshold) {
-            Press(Mathf.Abs(_rb.linearVelocity.y));
-        }
-        else if (_isPressed && travelDown < pressThreshold * 0.5f) {
+        // Press/release detection
+        if (!_isPressed && travelDown >= pressThreshold)
+            Press(_lastAppliedForce);
+        else if (_isPressed && travelDown < pressThreshold * 0.5f)
             Release();
-        }
     }
 
     private void Press(float pressSpeed = 0f)
@@ -172,6 +184,25 @@ public class PianoKey : MonoBehaviour
         _audio.Stop();
         _audio.volume = _pressVolume;
         _fadeCoroutine = null;
+    }
+
+    public void ApplyPress(float velocity)
+    {
+        _lastAppliedForce = velocity;
+    }
+
+    public void HoldAtDepth(float targetY)
+    {
+        // Move key to match finger depth, clamped within valid travel range
+        Vector3 pos = transform.localPosition;
+        pos.y = Mathf.Clamp(targetY, _restLocalPos.y - pressDepth, _restLocalPos.y);
+        transform.localPosition = pos;
+        _rb.linearVelocity = Vector3.zero;
+    }
+
+    public float GetRestLocalY()
+    {
+        return _restLocalPos.y;
     }
 
     /// <summary>

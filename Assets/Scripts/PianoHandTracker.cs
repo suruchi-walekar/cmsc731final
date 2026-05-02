@@ -30,7 +30,7 @@ public class PianoHandTracker : MonoBehaviour
     [SerializeField] private float hoverHeight = 0.005f;
     [SerializeField] private float horizontalMargin = 0.002f;
 
-    [SerializeField] private float forceMultiplier = 4f;
+    [SerializeField] private float forceMultiplier = 0.5f;
     [SerializeField] private float minDownwardVelocity = 0.05f;
 
     private Rigidbody[] _keyRigidbodies;
@@ -48,6 +48,9 @@ public class PianoHandTracker : MonoBehaviour
     private PianoKey[] _keys;
 
     private Dictionary<int, Vector3> _lastTipPositions = new Dictionary<int, Vector3>();
+
+    // Key: fingertipId, Value: set of key indices held by that fingertip
+    private Dictionary<int, HashSet<int>> _heldKeys = new Dictionary<int, HashSet<int>>();
 
     private void Start()
     {
@@ -118,6 +121,9 @@ public class PianoHandTracker : MonoBehaviour
             }
             _lastTipPositions[fingertipId] = tipPos;
 
+            if (!_heldKeys.ContainsKey(fingertipId))
+                _heldKeys[fingertipId] = new HashSet<int>();
+
             if (velocity.y < -minDownwardVelocity)
             {
                 for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
@@ -126,8 +132,35 @@ public class PianoHandTracker : MonoBehaviour
                     {
                         Rigidbody rb = _keyRigidbodies[keyIdx];
                         if (rb != null)
-                            rb.AddForce(Vector3.down * Mathf.Abs(velocity.y) * forceMultiplier, ForceMode.Force);
+                        {
+                            float clampedVelocity = Mathf.Clamp(Mathf.Abs(velocity.y), minDownwardVelocity, 0.3f);
+                            rb.AddForce(Vector3.down * clampedVelocity * forceMultiplier, ForceMode.Force);
+                            _keys[keyIdx].ApplyPress(clampedVelocity);
+                        }
+                        _heldKeys[fingertipId].Add(keyIdx);
                     }
+                }
+            }
+            else
+            {
+                // Release keys no longer under this fingertip
+                _heldKeys[fingertipId].RemoveWhere(keyIdx => !IsInsidePressZone(_keys[keyIdx], tipPos));
+            }
+
+            // Track all currently held keys across all fingertips
+            foreach (int keyIdx in _heldKeys[fingertipId])
+            {
+                if (IsInsidePressZone(_keys[keyIdx], tipPos))
+                {
+                    PianoKey key = _keys[keyIdx];
+                    Bounds restBounds = key.GetRestBounds();
+                    
+                    // How far below the key's rest surface is the fingertip?
+                    float depthBelowSurface = restBounds.max.y - tipPos.y;
+                    
+                    // Convert that world-space depth into the key's local Y target
+                    float targetLocalY = key.GetRestLocalY() - depthBelowSurface;
+                    key.HoldAtDepth(targetLocalY);
                 }
             }
         }
