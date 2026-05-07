@@ -1,39 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Attach to any persistent GameObject (e.g. OVRCameraRig or a dedicated Manager).
-///
-/// Each frame this script reads the fingertip bone positions from both OVRSkeleton
-/// components (left and right hand) and checks whether any fingertip is inside a
-/// piano key's press zone. This works with the Meta XR Simulator and on-device
-/// without relying on physics capsules.
-///
-/// The "press zone" is the key's BoxCollider footprint (X/Z) extended slightly
-/// upward by hoverHeight — so the note triggers as soon as the fingertip
-/// reaches the key surface level.
-/// </summary>
 public class PianoHandTracker : MonoBehaviour
 {
     [Header("Hand Skeletons")]
-    [Tooltip("OVRSkeleton on the left hand prefab.")]
     [SerializeField] private OVRSkeleton leftHandSkeleton;
-    [Tooltip("OVRSkeleton on the right hand prefab.")]
     [SerializeField] private OVRSkeleton rightHandSkeleton;
 
     [Header("Piano")]
-    [Tooltip("The PianoOctave parent GameObject. All PianoKey children are found automatically.")]
     [SerializeField] private GameObject pianoOctave;
 
     [Header("Tuning")]
-    [Tooltip("How far above the key surface (meters) to start detecting contact.")]
-    [SerializeField] private float hoverHeight = 0.005f;
-    [SerializeField] private float horizontalMargin = 0.002f;
-
-    [SerializeField] private float forceMultiplier = 0.5f;
+    [SerializeField] private float hoverHeight = 0.01f;
+    [SerializeField] private float belowKeyDepth = 0.05f;
+    [SerializeField] private float reentryDeadZone = 0.12f;
+    [SerializeField] [Range(1, 6)] private int velocitySmoothFrames = 3;
     [SerializeField] private float minDownwardVelocity = 0.05f;
-
-    private Rigidbody[] _keyRigidbodies;
 
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
@@ -44,45 +26,87 @@ public class PianoHandTracker : MonoBehaviour
         OVRSkeleton.BoneId.Hand_Pinky3,
     };
 
-    // All keys in the octave
     private PianoKey[] _keys;
+    private Rigidbody[] _keyRigidbodies;
+    private Rigidbody[] _fingerRigidbodies;
 
-    private Dictionary<int, Vector3> _lastTipPositions = new Dictionary<int, Vector3>();
-
-    // Key: fingertipId, Value: set of key indices held by that fingertip
-    private Dictionary<int, HashSet<int>> _heldKeys = new Dictionary<int, HashSet<int>>();
+    private readonly Dictionary<int, Queue<Vector3>> _positionHistory = new Dictionary<int, Queue<Vector3>>();
+    private readonly Dictionary<(int, int), bool> _wasInZone = new Dictionary<(int, int), bool>();
+    private readonly Dictionary<(int, int), float> _lastExitTime = new Dictionary<(int, int), float>();
 
     private void Start()
     {
         if (pianoOctave != null)
         {
             _keys = pianoOctave.GetComponentsInChildren<PianoKey>();
-
             _keyRigidbodies = new Rigidbody[_keys.Length];
-            for (int i = 0; i < _keys.Length; i++) {
-                _keyRigidbodies[i] = _keys[i].GetComponent<Rigidbody>();
-            }
-
-            // Prevent black keys from physically pushing white keys down
             for (int i = 0; i < _keys.Length; i++)
-                for (int j = i + 1; j < _keys.Length; j++)
-                    Physics.IgnoreCollision(
-                        _keys[i].GetComponent<Collider>(),
-                        _keys[j].GetComponent<Collider>()
-                    );
+                _keyRigidbodies[i] = _keys[i].GetComponent<Rigidbody>();
         }
         else
         {
             Debug.LogWarning("[PianoHandTracker] pianoOctave is not assigned.");
         }
+
+        // Finger Rigidbodies are set up once the skeletons are initialised.
+        // OVRSkeleton bones aren't populated in Start() yet, so we defer to the
+        // first Update() frame where bones are available.
     }
+
+    private bool _fingersInitialised = false;
 
     private void Update()
     {
         if (_keys == null || _keys.Length == 0) return;
 
+        if (!_fingersInitialised)
+            TryInitFingerRigidbodies();
+
         ProcessSkeleton(leftHandSkeleton,  handIndex: 0);
         ProcessSkeleton(rightHandSkeleton, handIndex: 1);
+    }
+
+    private void TryInitFingerRigidbodies()
+    {
+        // Wait until at least one skeleton has bones populated
+        OVRSkeleton ready = null;
+        if (leftHandSkeleton  != null && leftHandSkeleton.Bones  != null && leftHandSkeleton.Bones.Count  > 0) ready = leftHandSkeleton;
+        if (rightHandSkeleton != null && rightHandSkeleton.Bones != null && rightHandSkeleton.Bones.Count > 0) ready = rightHandSkeleton;
+        if (ready == null) return;
+
+        var rbs = new List<Rigidbody>();
+
+        foreach (OVRSkeleton skeleton in new[] { leftHandSkeleton, rightHandSkeleton })
+        {
+            if (skeleton == null) continue;
+            IList<OVRBone> bones = skeleton.Bones;
+            if (bones == null) continue;
+
+            foreach (OVRBone bone in bones)
+            {
+                bool isTip = false;
+                foreach (OVRSkeleton.BoneId tipId in TipBones)
+                    if (bone.Id == tipId) { isTip = true; break; }
+
+                if (!isTip || bone.Transform == null) continue;
+
+                Rigidbody rb = bone.Transform.GetComponent<Rigidbody>();
+                if (rb == null)
+                    rb = bone.Transform.gameObject.AddComponent<Rigidbody>();
+
+                rb.useGravity = false;
+                // Kinematic: the finger is driven by hand tracking, not physics.
+                // It will still push non-kinematic keys via collision, but won't
+                // receive reaction forces or get launched by the key spring.
+                rb.isKinematic = true;
+                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+
+                rbs.Add(rb);
+            }
+        }
+
+        _fingerRigidbodies = rbs.ToArray();
+        _fingersInitialised = true;
     }
 
     private void ProcessSkeleton(OVRSkeleton skeleton, int handIndex)
@@ -100,91 +124,92 @@ public class PianoHandTracker : MonoBehaviour
 
             foreach (OVRBone bone in bones)
             {
-                if (bone.Id == targetId && bone.Transform != null)
-                {
-                    Vector3 jointPos = bone.Transform.position;
-                    tipPos = jointPos + (bone.Transform.forward * 0.018f); 
-                    foundBone = true;
-                    break;
-                }
+                if (bone.Id != targetId || bone.Transform == null) continue;
+                tipPos = bone.Transform.position;
+                foundBone = true;
+                break;
             }
 
             if (!foundBone) continue;
+
             int fingertipId = handIndex * 10 + fingerIdx;
 
-            Vector3 velocity = Vector3.zero;
-            if (_lastTipPositions.TryGetValue(fingertipId, out Vector3 lastPos)) {
-                velocity = (tipPos - lastPos) / Time.deltaTime;
-                if (velocity.magnitude > 5f) {
-                    velocity = Vector3.zero;
-                }
-            }
-            _lastTipPositions[fingertipId] = tipPos;
-
-            if (!_heldKeys.ContainsKey(fingertipId))
-                _heldKeys[fingertipId] = new HashSet<int>();
-
-            if (velocity.y < -minDownwardVelocity)
+            if (!_positionHistory.TryGetValue(fingertipId, out Queue<Vector3> history))
             {
-                for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
+                history = new Queue<Vector3>();
+                _positionHistory[fingertipId] = history;
+            }
+            history.Enqueue(tipPos);
+            while (history.Count > velocitySmoothFrames + 1)
+                history.Dequeue();
+
+            Vector3 smoothVelocity = Vector3.zero;
+            if (history.Count >= 2)
+            {
+                Vector3[] buf = history.ToArray();
+                float dt = Time.deltaTime * (buf.Length - 1);
+                if (dt > 0f)
+                    smoothVelocity = (buf[buf.Length - 1] - buf[0]) / dt;
+            }
+
+            int closestKeyIdx = FindClosestKeyInRange(tipPos);
+
+            for (int keyIdx = 0; keyIdx < _keys.Length; keyIdx++)
+            {
+                var pair = (fingertipId, keyIdx);
+                _wasInZone.TryGetValue(pair, out bool inZonePrev);
+
+                bool inZoneNow = (keyIdx == closestKeyIdx) && IsInVerticalRange(_keys[keyIdx], tipPos);
+
+                if (inZonePrev && !inZoneNow)
+                    _lastExitTime[pair] = Time.time;
+
+                // Kinematic finger collision handles the actual key movement.
+                // The tracker's job here is only press/release state for audio,
+                // using velocity + zone entry as the trigger signal.
+                if (inZoneNow && !inZonePrev)
                 {
-                    if (IsInsidePressZone(_keys[keyIdx], tipPos))
-                    {
-                        Rigidbody rb = _keyRigidbodies[keyIdx];
-                        if (rb != null)
-                        {
-                            float clampedVelocity = Mathf.Clamp(Mathf.Abs(velocity.y), minDownwardVelocity, 0.3f);
-                            rb.AddForce(Vector3.down * clampedVelocity * forceMultiplier, ForceMode.Force);
-                            _keys[keyIdx].ApplyPress(clampedVelocity);
-                        }
-                        _heldKeys[fingertipId].Add(keyIdx);
-                    }
-                }
-            }
-            else
-            {
-                // Release keys no longer under this fingertip
-                _heldKeys[fingertipId].RemoveWhere(keyIdx => !IsInsidePressZone(_keys[keyIdx], tipPos));
-            }
+                    _lastExitTime.TryGetValue(pair, out float exitTime);
+                    bool inDeadZone = (Time.time - exitTime) < reentryDeadZone;
 
-            // Track all currently held keys across all fingertips
-            foreach (int keyIdx in _heldKeys[fingertipId])
-            {
-                if (IsInsidePressZone(_keys[keyIdx], tipPos))
-                {
-                    PianoKey key = _keys[keyIdx];
-                    Bounds restBounds = key.GetRestBounds();
-                    
-                    // How far below the key's rest surface is the fingertip?
-                    float depthBelowSurface = restBounds.max.y - tipPos.y;
-                    
-                    // Convert that world-space depth into the key's local Y target
-                    float targetLocalY = key.GetRestLocalY() - depthBelowSurface;
-                    key.HoldAtDepth(targetLocalY);
+                    if (!inDeadZone && smoothVelocity.y < -minDownwardVelocity)
+                        _keys[keyIdx].TriggerPress();
                 }
+
+                if (!inZoneNow && inZonePrev)
+                    _keys[keyIdx].TriggerRelease();
+
+                _wasInZone[pair] = inZoneNow;
             }
         }
     }
 
-    private bool IsInsidePressZone(PianoKey key, Vector3 tipPos)
+    private int FindClosestKeyInRange(Vector3 tipPos)
     {
-        Collider col = key.GetComponent<Collider>();
-        if (col == null) return false;
+        int best = -1;
+        float bestDist = float.MaxValue;
 
+        for (int i = 0; i < _keys.Length; i++)
+        {
+            Bounds b = _keys[i].GetRestBounds();
+            if (tipPos.x < b.min.x || tipPos.x > b.max.x) continue;
+            if (tipPos.z < b.min.z || tipPos.z > b.max.z) continue;
+
+            float dist = Mathf.Abs(tipPos.x - b.center.x) + Mathf.Abs(tipPos.z - b.center.z);
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                best = i;
+            }
+        }
+
+        return best;
+    }
+
+    private bool IsInVerticalRange(PianoKey key, Vector3 tipPos)
+    {
         Bounds b = key.GetRestBounds();
-
-        float minX = b.min.x + horizontalMargin;
-        float maxX = b.max.x - horizontalMargin;
-        float minZ = b.min.z + horizontalMargin;
-        float maxZ = b.max.z - horizontalMargin;
-
-        if (tipPos.x < minX || tipPos.x > maxX) return false;
-        if (tipPos.z < minZ || tipPos.z > maxZ) return false;
-
         float keyTopY = b.max.y;
-        if (tipPos.y > keyTopY + hoverHeight) return false; 
-        if (tipPos.y < keyTopY - 0.1f) return false;
-
-        return true;
+        return tipPos.y <= keyTopY + hoverHeight && tipPos.y >= keyTopY - belowKeyDepth;
     }
 }
