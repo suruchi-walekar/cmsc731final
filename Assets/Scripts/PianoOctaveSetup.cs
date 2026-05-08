@@ -3,20 +3,16 @@ using UnityEngine;
 using UnityEditor;
 #endif
 
-/// <summary>
-/// Attach to the PianoOctave parent GameObject.
-///
 /// Click "Setup Keys" in the Inspector context menu (the three-dot "⋮" button
 /// at the top-right of this component) to automatically:
 ///   1. Add a PianoKey component to every direct child that doesn't already have one.
 ///   2. Assign the correct noteName and semitonesFromC4 to each key based on its GameObject name.
-///   3. (Optional) Distribute per-key AudioClips from the noteClips array, OR
+///   3. Distribute per-key AudioClips from the noteClips array, OR
 ///      push the baseClip to all keys for pitch-shifting mode.
 ///
-/// Key name → note mapping assumes the standard naming from the scene:
+/// note mapping assumes the standard naming from the scene:
 ///   White keys: C, D, E, F, G, A, B, C2
 ///   Black keys: C#, D#, F#, G#, A#
-/// </summary>
 public class PianoOctaveSetup : MonoBehaviour
 {
     [Header("Audio — choose ONE option")]
@@ -53,7 +49,7 @@ public class PianoOctaveSetup : MonoBehaviour
     [ContextMenu("Setup Keys")]
     public void SetupKeys()
     {
-        int chromaIndex = 0; // index into noteClips array (chromatic order)
+        int chromaIndex = 0;
 
         foreach (Transform child in transform)
         {
