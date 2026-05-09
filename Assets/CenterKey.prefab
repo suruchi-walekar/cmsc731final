@@ -110,12 +110,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.5, y: 1, z: 0.3}
+  m_Center: {x: 0, y: 0, z: -0.35}
 --- !u!82 &5935865626651448185
 AudioSource:
   m_ObjectHideFlags: 0
@@ -228,6 +228,7 @@ MonoBehaviour:
   noteName: C4
   noteClip: {fileID: 0}
   semitonesFromC4: 0
+  cooldown: 0.5
 --- !u!54 &8262838801695185963
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -10,66 +10,32 @@ public class PianoKey : MonoBehaviour
     public int semitonesFromC4 = 0;
 
     [Header("Key Behaviour")]
-    [SerializeField] private float pressDepth = 0.02f;
-    [SerializeField] private float springForce = 10f;
+    [SerializeField] private float cooldown = 0.5f;
 
-    private Rigidbody rb;
-    private float localRestY;
-    private bool hasPlayed = false;
+    private float lastPlayTime = -1f;
+    private bool isPressed = false;
 
-    private bool isReady = false;
-    private float readyTimer = 0f;
-    private const float readyDelay = 0.5f;
+    private Collider currentContact = null;
 
-    private void Awake()
+    private void OnTriggerEnter(Collider other)
     {
-        rb = GetComponent<Rigidbody>();
-        if (rb != null)
-            rb.constraints = RigidbodyConstraints.FreezePositionX |
-                             RigidbodyConstraints.FreezePositionZ |
-                             RigidbodyConstraints.FreezeRotation;
-        localRestY = transform.localPosition.y;
+        if (currentContact != null) return;
+        currentContact = other;
+        lastPlayTime = Time.time;
+        PlayNote();
     }
 
-    private void Update()
+    private void OnTriggerExit(Collider other)
     {
-        if (!isReady)
+        if (other == currentContact)
         {
-            readyTimer += Time.deltaTime;
-            if (readyTimer >= readyDelay) isReady = true;
+            currentContact = null;
+            isPressed = false;
         }
-    }
-
-    private void FixedUpdate()
-    {
-        if (!isReady) return;
-
-        float worldRestY = transform.parent.TransformPoint(new Vector3(0f, localRestY, 0f)).y;
-        float currentY = rb.position.y;
-
-        if (currentY > worldRestY)
-        {
-            rb.position = new Vector3(rb.position.x, worldRestY, rb.position.z);
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        }
-        else if (currentY < worldRestY - pressDepth)
-        {
-            rb.position = new Vector3(rb.position.x, worldRestY - pressDepth, rb.position.z);
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-            if (!hasPlayed) PlayNote();
-        }
-        else if (currentY > worldRestY - (pressDepth * 0.1f))
-        {
-            hasPlayed = false;
-        }
-
-        if (currentY < worldRestY)
-            rb.AddForce(Vector3.up * springForce, ForceMode.Force);
     }
 
     private void PlayNote()
     {
-        hasPlayed = true;
         var audio = GetComponent<AudioSource>();
         if (audio != null) audio.Play();
     }
