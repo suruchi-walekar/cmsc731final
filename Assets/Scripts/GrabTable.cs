@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PianoTableGrabber : MonoBehaviour
+public class GrabTable : MonoBehaviour
 {
     [SerializeField] private GameObject pianoOctave;
     [SerializeField] private OVRHand leftHand;
@@ -10,14 +10,14 @@ public class PianoTableGrabber : MonoBehaviour
     private bool _isGrabbed;
     private OVRHand _grabbingHand;
     private Vector3 _grabOffset;
+    private Vector3 _octaveOffset;
     private Quaternion _lockedRotation;
-    private Transform _octaveOriginalParent;
 
     private void Start()
     {
-        if (pianoOctave != null)
-            _octaveOriginalParent = pianoOctave.transform.parent;
         _lockedRotation = transform.rotation;
+        if (pianoOctave != null)
+            _octaveOffset = pianoOctave.transform.position - transform.position;
     }
 
     private void Update()
@@ -41,8 +41,6 @@ public class PianoTableGrabber : MonoBehaviour
         _isGrabbed = true;
         _grabbingHand = hand;
         _grabOffset = transform.position - hand.transform.position;
-        if (pianoOctave != null)
-            pianoOctave.transform.SetParent(transform, worldPositionStays: true);
     }
 
     private void UpdateGrab()
@@ -50,13 +48,13 @@ public class PianoTableGrabber : MonoBehaviour
         if (_grabbingHand == null) { Drop(); return; }
         if (!_grabbingHand.GetFingerIsPinching(OVRHand.HandFinger.Index)) { Drop(); return; }
         transform.position = _grabbingHand.transform.position + _grabOffset;
+        if (pianoOctave != null)
+            pianoOctave.transform.position = transform.position + _octaveOffset;
     }
 
     private void Drop()
     {
         _isGrabbed = false;
         _grabbingHand = null;
-        if (pianoOctave != null)
-            pianoOctave.transform.SetParent(_octaveOriginalParent, worldPositionStays: true);
     }
 }
