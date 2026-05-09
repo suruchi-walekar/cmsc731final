@@ -10,12 +10,28 @@ public class PianoKey : MonoBehaviour
     public int semitonesFromC4 = 0;
 
     [Header("Key Behaviour")]
-    [SerializeField] private float cooldown = 0.5f;
 
     private float lastPlayTime = -1f;
-    private bool isPressed = false;
 
     private Collider currentContact = null;
+
+    [SerializeField] private float pressDepth = 0.005f;
+    [SerializeField] private float animSpeed = 20f;
+
+    private float restY;
+    private float targetY;
+
+    private void Awake()
+    {
+        restY = transform.localPosition.y;
+        targetY = restY;
+    }
+
+    private void Update()
+    {
+        float newY = Mathf.Lerp(transform.localPosition.y, targetY, Time.deltaTime * animSpeed);
+        transform.localPosition = new Vector3(transform.localPosition.x, newY, transform.localPosition.z);
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -23,6 +39,7 @@ public class PianoKey : MonoBehaviour
         currentContact = other;
         lastPlayTime = Time.time;
         PlayNote();
+        targetY = restY - pressDepth;
     }
 
     private void OnTriggerExit(Collider other)
@@ -30,8 +47,8 @@ public class PianoKey : MonoBehaviour
         if (other == currentContact)
         {
             currentContact = null;
-            isPressed = false;
         }
+        targetY = restY;
     }
 
     private void PlayNote()
