@@ -25,6 +25,7 @@ public class PianoOctaveSetup : MonoBehaviour
     [Tooltip("Option B: A single middle-C (C4) recording. Each key's pitch is " +
              "calculated automatically from its semitone offset.")]
     [SerializeField] private AudioClip baseClip;
+    public int octaveOffset = 0;
 
     // Maps GameObject name → (display name, semitones from C4)
     // C4 = 0, C#4 = 1, D4 = 2, D#4 = 3, E4 = 4, F4 = 5, F#4 = 6,
@@ -43,7 +44,6 @@ public class PianoOctaveSetup : MonoBehaviour
         ("A",   "A4",  9),
         ("A#",  "A#4", 10),
         ("B",   "B4",  11),
-        ("C2",  "C5",  12),
     };
 
     [ContextMenu("Setup Keys")]
@@ -86,8 +86,8 @@ public class PianoOctaveSetup : MonoBehaviour
             }
 
             // Set note identity
-            key.noteName = entry.noteName;
-            key.semitonesFromC4 = entry.semitones;
+            key.noteName = entry.goName + (4 + octaveOffset).ToString();
+            key.semitonesFromC4 = entry.semitones + (octaveOffset * 12);
 
             var audioSource = child.GetComponent<AudioSource>();
             if (audioSource != null) audioSource.playOnAwake = false;
