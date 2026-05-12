@@ -31,17 +31,17 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2140457976820093778}
+  - {fileID: 8983179106547212004}
   - {fileID: 7888520808511827168}
+  - {fileID: 20545163835506183}
   - {fileID: 2517532479785067053}
   - {fileID: 6801222133841754670}
-  - {fileID: 7130398936561640805}
-  - {fileID: 7996603091495089486}
-  - {fileID: 6364362234188563976}
-  - {fileID: 8983179106547212004}
-  - {fileID: 20545163835506183}
   - {fileID: 7081651414794167773}
+  - {fileID: 7130398936561640805}
   - {fileID: 4458102263730272423}
+  - {fileID: 7996603091495089486}
   - {fileID: 2554043981227056632}
+  - {fileID: 6364362234188563976}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5161857169580215971
@@ -57,7 +57,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PianoOctaveSetup
   noteClips: []
-  baseClip: {fileID: 8300000, guid: ae74cecee9c0ed44999c2cea09fe969d, type: 3}
 --- !u!1001 &683228987509249343
 PrefabInstance:
   m_ObjectHideFlags: 0
