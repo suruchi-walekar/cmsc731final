@@ -4,6 +4,7 @@ public class FingertipFollower : MonoBehaviour
 {
     [SerializeField] private OVRSkeleton skeleton;
     [SerializeField] private Rigidbody[] fingertips;
+    [SerializeField] [Range(1, 10)] private int smoothFrames = 5;
 
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
@@ -15,6 +16,9 @@ public class FingertipFollower : MonoBehaviour
     };
 
     private Transform[] tipTransforms;
+    private Vector3[][] positionBuffers;
+    private int[] bufferCounts;
+    private int[] bufferHeads;
 
     private void CacheTipTransforms()
     {
@@ -26,6 +30,12 @@ public class FingertipFollower : MonoBehaviour
                     tipTransforms[i] = bone.Transform;
                     break;
                 }
+
+        positionBuffers = new Vector3[TipBones.Length][];
+        bufferCounts    = new int[TipBones.Length];
+        bufferHeads     = new int[TipBones.Length];
+        for (int i = 0; i < TipBones.Length; i++)
+            positionBuffers[i] = new Vector3[smoothFrames];
     }
 
     private void FixedUpdate()
@@ -37,6 +47,20 @@ public class FingertipFollower : MonoBehaviour
             return;
         }
         for (int i = 0; i < fingertips.Length; i++)
-            fingertips[i].MovePosition(tipTransforms[i].position);
+            fingertips[i].MovePosition(SmoothedPosition(i));
+    }
+
+    private Vector3 SmoothedPosition(int i)
+    {
+        var buf   = positionBuffers[i];
+        int head  = bufferHeads[i];
+        buf[head] = tipTransforms[i].position;
+        bufferHeads[i]  = (head + 1) % buf.Length;
+        if (bufferCounts[i] < buf.Length) bufferCounts[i]++;
+
+        Vector3 sum = Vector3.zero;
+        for (int j = 0; j < bufferCounts[i]; j++)
+            sum += buf[j];
+        return sum / bufferCounts[i];
     }
 }
