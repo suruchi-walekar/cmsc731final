@@ -1,7 +1,10 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PianoKey : MonoBehaviour
 {
+    private static readonly Dictionary<int, PianoKey> FingerOwner = new();
+
     [Header("Identity")]
     public string noteName = "C4";
 
@@ -18,7 +21,6 @@ public class PianoKey : MonoBehaviour
     private float targetY;
     private float pressStartTime = -1f;
     private Collider currentContact = null;
-    private float lastPlayTime = -1f;
 
     private void Awake()
     {
@@ -28,8 +30,6 @@ public class PianoKey : MonoBehaviour
 
     private void Update()
     {
-        // Spring back up after the brief press animation.
-        // currentContact stays set (blocks re-fire) until the collider physically exits.
         if (currentContact != null && pressStartTime >= 0 && Time.time - pressStartTime > pressDuration)
             targetY = restY;
 
@@ -40,20 +40,24 @@ public class PianoKey : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (currentContact != null) return;
+        if (!int.TryParse(other.name.Replace("Finger_", ""), out int fingerIdx)) return;
+
+        if (FingerOwner.TryGetValue(fingerIdx, out var owner) && owner != null) return;
+
         currentContact = other;
+        FingerOwner[fingerIdx] = this;
         pressStartTime = Time.time;
-        lastPlayTime = Time.time;
         PlayNote();
         targetY = restY - pressDepth;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other == currentContact)
-        {
-            currentContact = null;
-            targetY = restY;
-        }
+        if (other != currentContact) return;
+        if (int.TryParse(other.name.Replace("Finger_", ""), out int fingerIdx))
+            FingerOwner.Remove(fingerIdx);
+        currentContact = null;
+        targetY = restY;
     }
 
     private void PlayNote()

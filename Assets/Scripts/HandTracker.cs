@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FingertipFollower : MonoBehaviour
+public class HandTracker : MonoBehaviour
 {
     [SerializeField] private OVRSkeleton skeleton;
     [SerializeField] private Rigidbody[] fingertips;
@@ -19,6 +19,11 @@ public class FingertipFollower : MonoBehaviour
     private Vector3[][] positionBuffers;
     private int[] bufferCounts;
     private int[] bufferHeads;
+
+    private void Start() {
+        for (int i = 0; i < fingertips.Length; i++)
+            fingertips[i].gameObject.name = $"Finger_{i}";
+    }
 
     private void CacheTipTransforms()
     {
