@@ -663,6 +663,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -681,7 +685,7 @@ PrefabInstance:
       objectReference: {fileID: 1147934609}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -747,13 +751,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1076129737}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 250
+      value: 262
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -807,6 +815,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1147934609}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#3
@@ -893,7 +905,7 @@ PrefabInstance:
       objectReference: {fileID: 749457199}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -909,7 +921,7 @@ PrefabInstance:
       objectReference: {fileID: 1335011156}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 265
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -955,6 +967,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: e8d5a4d28fa9acb4b9b13863d1245b1b, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -977,7 +993,7 @@ PrefabInstance:
       objectReference: {fileID: 1254990405}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -985,7 +1001,7 @@ PrefabInstance:
       objectReference: {fileID: 1670667820}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -993,7 +1009,7 @@ PrefabInstance:
       objectReference: {fileID: 1786300992}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 270
+      value: 282
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -1019,6 +1035,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 749457199}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#3
@@ -3133,6 +3153,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -3151,7 +3175,7 @@ PrefabInstance:
       objectReference: {fileID: 952747323}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -3217,13 +3241,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: 23
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1720625390}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 250
+      value: 262
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -3277,6 +3305,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 952747323}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#5
@@ -3363,7 +3395,7 @@ PrefabInstance:
       objectReference: {fileID: 2074235206}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -3379,7 +3411,7 @@ PrefabInstance:
       objectReference: {fileID: 1761107716}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 265
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -3425,6 +3457,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 7fdd13b27f89b4c4581ec0d9b1ef03fc, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -3447,7 +3483,7 @@ PrefabInstance:
       objectReference: {fileID: 1215093499}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -3455,7 +3491,7 @@ PrefabInstance:
       objectReference: {fileID: 383548953}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -3463,7 +3499,7 @@ PrefabInstance:
       objectReference: {fileID: 820631156}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 270
+      value: 282
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -3489,6 +3525,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2074235206}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#5
@@ -7343,6 +7383,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -7361,7 +7405,7 @@ PrefabInstance:
       objectReference: {fileID: 792958943}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 301
+      value: 313
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -7427,13 +7471,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: 35
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1296324279}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 265
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -7487,6 +7535,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 792958943}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#6
@@ -7573,7 +7625,7 @@ PrefabInstance:
       objectReference: {fileID: 1362298599}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 301
+      value: 313
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -7589,7 +7641,7 @@ PrefabInstance:
       objectReference: {fileID: 1043141528}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 256
+      value: 268
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -7635,6 +7687,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 772feb6f6033cef40be4de5a440fe698, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -7657,7 +7713,7 @@ PrefabInstance:
       objectReference: {fileID: 222890427}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 276
+      value: 288
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -7665,7 +7721,7 @@ PrefabInstance:
       objectReference: {fileID: 1786929125}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 276
+      value: 288
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -7673,7 +7729,7 @@ PrefabInstance:
       objectReference: {fileID: 268132376}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -7699,6 +7755,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1362298599}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#6
@@ -7815,6 +7875,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -7833,7 +7897,7 @@ PrefabInstance:
       objectReference: {fileID: 1415994583}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 304
+      value: 316
       objectReference: {fileID: 0}
     - target: {fileID: 1840144767747967380, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -7863,13 +7927,17 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 3ed2120c08bfc69488409894c4abf7ce, type: 3}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1359518469}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 256
+      value: 268
       objectReference: {fileID: 0}
     - target: {fileID: 2786896824970392100, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7915,6 +7983,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1415994583}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4992449992188964369, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -7981,7 +8053,7 @@ PrefabInstance:
       objectReference: {fileID: 2020448109}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 304
+      value: 316
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -7997,7 +8069,7 @@ PrefabInstance:
       objectReference: {fileID: 1839786966}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 259
+      value: 271
       objectReference: {fileID: 0}
     - target: {fileID: 6564910643160270406, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -8027,6 +8099,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 7bf6a6a26d374c940b789bc32e6a1b72, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -8041,7 +8117,7 @@ PrefabInstance:
       objectReference: {fileID: 242969476}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -8049,7 +8125,7 @@ PrefabInstance:
       objectReference: {fileID: 26488874}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -8057,7 +8133,7 @@ PrefabInstance:
       objectReference: {fileID: 2074275423}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 276
+      value: 288
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -8083,6 +8159,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2020448109}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9697,6 +9777,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -9715,7 +9799,7 @@ PrefabInstance:
       objectReference: {fileID: 1062232425}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -9781,13 +9865,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: -13
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 910977668}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 250
+      value: 262
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -9841,6 +9929,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1062232425}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#2
@@ -9927,7 +10019,7 @@ PrefabInstance:
       objectReference: {fileID: 166649638}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -9943,7 +10035,7 @@ PrefabInstance:
       objectReference: {fileID: 1554226389}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 265
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -9989,6 +10081,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 30e8ed328b8c4d24ea849880376ad367, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -10011,7 +10107,7 @@ PrefabInstance:
       objectReference: {fileID: 765105563}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -10019,7 +10115,7 @@ PrefabInstance:
       objectReference: {fileID: 1184830060}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -10027,7 +10123,7 @@ PrefabInstance:
       objectReference: {fileID: 1824441118}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 270
+      value: 282
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -10053,6 +10149,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 166649638}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#2
@@ -14987,13 +15087,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: -25
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1854226862}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 250
+      value: 262
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -15274,6 +15378,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -15292,7 +15400,7 @@ PrefabInstance:
       objectReference: {fileID: 2049232973}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -15358,13 +15466,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: 47
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1487574324}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 250
+      value: 262
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -15418,6 +15530,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2049232973}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#7
@@ -15504,7 +15620,7 @@ PrefabInstance:
       objectReference: {fileID: 354700912}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 298
+      value: 310
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -15520,7 +15636,7 @@ PrefabInstance:
       objectReference: {fileID: 422279893}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 265
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -15566,6 +15682,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 652694e9c39b9e4478ee4d6cd612a817, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -15588,7 +15708,7 @@ PrefabInstance:
       objectReference: {fileID: 1924474816}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -15596,7 +15716,7 @@ PrefabInstance:
       objectReference: {fileID: 569665684}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 273
+      value: 285
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -15604,7 +15724,7 @@ PrefabInstance:
       objectReference: {fileID: 123201042}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 270
+      value: 282
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -15630,6 +15750,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 354700912}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#7
@@ -17139,8 +17263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d577a0706aa54045a16546c86bfb305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyAssigner
-  folderPath: Assets/Audio/KeySounds
-  fileSuffix: .mp3
 --- !u!43 &1599417747
 Mesh:
   m_ObjectHideFlags: 0
@@ -22944,7 +23066,7 @@ PrefabInstance:
       objectReference: {fileID: 1599417747}
     - target: {fileID: 6800289096696354094, guid: 8ac01f5ddd20e4c59a535368db62012a, type: 3}
       propertyPath: m_VersionIndex
-      value: 1783
+      value: 1795
       objectReference: {fileID: 0}
     - target: {fileID: 8725875666094477766, guid: 8ac01f5ddd20e4c59a535368db62012a, type: 3}
       propertyPath: m_Mesh
@@ -23110,6 +23232,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1561876356}
     m_Modifications:
+    - target: {fileID: 20545163835506183, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 532616999598994093, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -23128,7 +23254,7 @@ PrefabInstance:
       objectReference: {fileID: 726241727}
     - target: {fileID: 1351789385091814731, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 304
+      value: 316
       objectReference: {fileID: 0}
     - target: {fileID: 1582720071484522128, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -23194,13 +23320,17 @@ PrefabInstance:
       propertyPath: semitonesFromC4
       value: -25
       objectReference: {fileID: 0}
+    - target: {fileID: 2554043981227056632, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1085836874}
     - target: {fileID: 2585594872658125255, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 256
+      value: 268
       objectReference: {fileID: 0}
     - target: {fileID: 2696984234257854960, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -23254,6 +23384,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 726241727}
+    - target: {fileID: 4458102263730272423, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4550929470190254213, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: C#1
@@ -23340,7 +23474,7 @@ PrefabInstance:
       objectReference: {fileID: 48819252}
     - target: {fileID: 5842330934424157239, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 304
+      value: 316
       objectReference: {fileID: 0}
     - target: {fileID: 6412409281288450007, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -23356,7 +23490,7 @@ PrefabInstance:
       objectReference: {fileID: 111606013}
     - target: {fileID: 6432040899768452578, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 259
+      value: 271
       objectReference: {fileID: 0}
     - target: {fileID: 6484978763425982963, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
@@ -23402,6 +23536,10 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 0443a065f290d274ab2971f31d81e58d, type: 3}
+    - target: {fileID: 7081651414794167773, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7308169636532988279, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
       value: 1
@@ -23424,7 +23562,7 @@ PrefabInstance:
       objectReference: {fileID: 1049598373}
     - target: {fileID: 7415834863242297513, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -23432,7 +23570,7 @@ PrefabInstance:
       objectReference: {fileID: 1766424450}
     - target: {fileID: 7595238758262786348, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Mesh
@@ -23440,7 +23578,7 @@ PrefabInstance:
       objectReference: {fileID: 4061116}
     - target: {fileID: 7703326543099809922, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_VersionIndex
-      value: 276
+      value: 288
       objectReference: {fileID: 0}
     - target: {fileID: 7903917320716530944, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: m_Pitch
@@ -23466,6 +23604,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 48819252}
+    - target: {fileID: 8983179106547212004, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9105385175520321222, guid: 828683be03d6cf34d98dd1eefe759cfa, type: 3}
       propertyPath: noteName
       value: G#1

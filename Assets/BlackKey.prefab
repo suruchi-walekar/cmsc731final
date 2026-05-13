@@ -227,7 +227,10 @@ MonoBehaviour:
   noteName: D#4
   noteClip: {fileID: 0}
   semitonesFromC4: 3
-  cooldown: 0.5
+  pressDepth: 0.005
+  animSpeed: 20
+  pressDuration: 0.12
+  minDownwardVelocity: 0.05
 --- !u!54 &788940726485658565
 Rigidbody:
   m_ObjectHideFlags: 0
