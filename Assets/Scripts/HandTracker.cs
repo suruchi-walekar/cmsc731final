@@ -5,6 +5,7 @@ public class HandTracker : MonoBehaviour
     [SerializeField] private OVRSkeleton skeleton;
     [SerializeField] private Rigidbody[] fingertips;
     [SerializeField] [Range(1, 10)] private int smoothFrames = 5;
+    [SerializeField] private string handId = "L";
 
     private static readonly OVRSkeleton.BoneId[] TipBones =
     {
@@ -23,7 +24,7 @@ public class HandTracker : MonoBehaviour
 
     private void Start() {
         for (int i = 0; i < fingertips.Length; i++)
-            fingertips[i].gameObject.name = $"Finger_{i}";
+            fingertips[i].gameObject.name = $"Finger_{i}_{handId}";
     }
 
     private void CacheTipTransforms()

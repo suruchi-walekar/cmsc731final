@@ -3744,6 +3744,7 @@ MonoBehaviour:
   - {fileID: 731430153}
   - {fileID: 939244128}
   smoothFrames: 5
+  handId: R
   fingertipVelocities: []
 --- !u!1 &321682425
 GameObject:
@@ -21405,6 +21406,7 @@ MonoBehaviour:
   - {fileID: 1942144631}
   - {fileID: 1322933916}
   smoothFrames: 5
+  handId: L
   fingertipVelocities: []
 --- !u!1 &1998356108
 GameObject:

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class PianoKey : MonoBehaviour
 {
-    private static readonly Dictionary<int, PianoKey> FingerOwner = new();
+    private static readonly Dictionary<string, PianoKey> FingerOwner = new();
 
     [Header("Identity")]
     public string noteName = "C4";
@@ -41,18 +41,16 @@ public class PianoKey : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (currentContact != null) return;
-        if (!int.TryParse(other.name.Replace("Finger_", ""), out int fingerIdx)) return;
+        var parts = other.name.Split('_');
+        if (parts.Length < 3 || parts[0] != "Finger" || !int.TryParse(parts[1], out int fingerIdx)) return;
 
         var follower = other.GetComponentInParent<HandTracker>();
-        if (follower != null)
-        {
-            if (follower.fingertipVelocities[fingerIdx].y > -minDownwardVelocity) return;
-        }
+        if (follower != null && follower.fingertipVelocities[fingerIdx].y > -minDownwardVelocity) return;
 
-        if (FingerOwner.TryGetValue(fingerIdx, out var owner) && owner != null) return;
+        if (FingerOwner.TryGetValue(other.name, out var owner) && owner != null) return;
 
         currentContact = other;
-        FingerOwner[fingerIdx] = this;
+        FingerOwner[other.name] = this;
         pressStartTime = Time.time;
         PlayNote();
         targetY = restY - pressDepth;
@@ -61,8 +59,7 @@ public class PianoKey : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         if (other != currentContact) return;
-        if (int.TryParse(other.name.Replace("Finger_", ""), out int fingerIdx))
-            FingerOwner.Remove(fingerIdx);
+        FingerOwner.Remove(other.name);
         currentContact = null;
         targetY = restY;
     }
