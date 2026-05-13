@@ -5,14 +5,11 @@ public class PianoKey : MonoBehaviour
 {
     private static readonly Dictionary<string, PianoKey> FingerOwner = new();
 
-    [Header("Identity")]
     public string noteName = "C4";
 
-    [Header("Audio")]
     public AudioClip noteClip;
     public int semitonesFromC4 = 0;
 
-    [Header("Key Behaviour")]
     [SerializeField] private float pressDepth = 0.005f;
     [SerializeField] private float animSpeed = 20f;
     [SerializeField] private float pressDuration = 0.12f;

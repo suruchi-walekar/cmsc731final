@@ -3,11 +3,11 @@ using UnityEngine;
 
 public static class PianoTableSetup
 {
-    private const float Padding       = 0.03f; // overhang beyond the keys on each side
+    private const float Padding       = 0.03f;
     private const float TopThickness  = 0.02f;
     private const float LegSize       = 0.03f;
     private const float LegHeight     = 0.25f;
-    private const float KeyPressDepth = 0.01f; // must be >= PianoKey.pressDepth
+    private const float KeyPressDepth = 0.01f;
 
     [MenuItem("Piano/Create Table")]
     private static void CreateTable()
