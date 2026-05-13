@@ -19,6 +19,7 @@ public class HandTracker : MonoBehaviour
     private Vector3[][] positionBuffers;
     private Vector3[] smoothedPositions;
     private const float LowPassAlpha = 0.35f;
+    public Vector3[] fingertipVelocities;
 
     private void Start() {
         for (int i = 0; i < fingertips.Length; i++)
@@ -43,6 +44,8 @@ public class HandTracker : MonoBehaviour
         smoothedPositions = new Vector3[TipBones.Length];
         for (int i = 0; i < TipBones.Length; i++)
             smoothedPositions[i] = tipTransforms[i].position;
+
+        fingertipVelocities = new Vector3[TipBones.Length];
     }
 
     private void FixedUpdate()
@@ -53,8 +56,11 @@ public class HandTracker : MonoBehaviour
                 CacheTipTransforms();
             return;
         }
-        for (int i = 0; i < fingertips.Length; i++)
-            fingertips[i].MovePosition(SmoothedPosition(i));
+        for (int i = 0; i < fingertips.Length; i++) {
+            Vector3 target = SmoothedPosition(i);
+            fingertipVelocities[i] = (target - fingertips[i].position) / Time.fixedDeltaTime;
+            fingertips[i].MovePosition(target);
+        }
     }
 
     private Vector3 SmoothedPosition(int i)

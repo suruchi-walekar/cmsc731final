@@ -16,6 +16,7 @@ public class PianoKey : MonoBehaviour
     [SerializeField] private float pressDepth = 0.005f;
     [SerializeField] private float animSpeed = 20f;
     [SerializeField] private float pressDuration = 0.12f;
+    [SerializeField] private float minDownwardVelocity = 0.05f;
 
     private float restY;
     private float targetY;
@@ -41,6 +42,12 @@ public class PianoKey : MonoBehaviour
     {
         if (currentContact != null) return;
         if (!int.TryParse(other.name.Replace("Finger_", ""), out int fingerIdx)) return;
+
+        var follower = other.GetComponentInParent<HandTracker>();
+        if (follower != null)
+        {
+            if (follower.fingertipVelocities[fingerIdx].y > -minDownwardVelocity) return;
+        }
 
         if (FingerOwner.TryGetValue(fingerIdx, out var owner) && owner != null) return;
 
