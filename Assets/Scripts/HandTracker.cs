@@ -17,8 +17,8 @@ public class HandTracker : MonoBehaviour
 
     private Transform[] tipTransforms;
     private Vector3[][] positionBuffers;
-    private int[] bufferCounts;
-    private int[] bufferHeads;
+    private Vector3[] smoothedPositions;
+    private const float LowPassAlpha = 0.35f;
 
     private void Start() {
         for (int i = 0; i < fingertips.Length; i++)
@@ -37,10 +37,12 @@ public class HandTracker : MonoBehaviour
                 }
 
         positionBuffers = new Vector3[TipBones.Length][];
-        bufferCounts    = new int[TipBones.Length];
-        bufferHeads     = new int[TipBones.Length];
         for (int i = 0; i < TipBones.Length; i++)
             positionBuffers[i] = new Vector3[smoothFrames];
+
+        smoothedPositions = new Vector3[TipBones.Length];
+        for (int i = 0; i < TipBones.Length; i++)
+            smoothedPositions[i] = tipTransforms[i].position;
     }
 
     private void FixedUpdate()
@@ -57,15 +59,7 @@ public class HandTracker : MonoBehaviour
 
     private Vector3 SmoothedPosition(int i)
     {
-        var buf   = positionBuffers[i];
-        int head  = bufferHeads[i];
-        buf[head] = tipTransforms[i].position;
-        bufferHeads[i]  = (head + 1) % buf.Length;
-        if (bufferCounts[i] < buf.Length) bufferCounts[i]++;
-
-        Vector3 sum = Vector3.zero;
-        for (int j = 0; j < bufferCounts[i]; j++)
-            sum += buf[j];
-        return sum / bufferCounts[i];
+        smoothedPositions[i] = Vector3.Lerp(smoothedPositions[i], tipTransforms[i].position, LowPassAlpha);
+        return smoothedPositions[i];
     }
 }
