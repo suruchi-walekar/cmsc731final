@@ -22,8 +22,10 @@ public class GrabTable : MonoBehaviour
 
     private void Update()
     {
-        if (_isGrabbed) UpdateGrab();
-        else CheckForGrab();
+        if (_isGrabbed) 
+            UpdateGrab();
+        else 
+            CheckForGrab();
         transform.rotation = _lockedRotation;
     }
 
@@ -35,9 +37,12 @@ public class GrabTable : MonoBehaviour
 
     private void TryBeginGrab(OVRHand hand)
     {
-        if (hand == null) return;
-        if (!hand.GetFingerIsPinching(OVRHand.HandFinger.Index)) return;
-        if (Vector3.Distance(hand.transform.position, transform.position) > grabReach) return;
+        if (hand == null) 
+            return;
+        if (!hand.GetFingerIsPinching(OVRHand.HandFinger.Index)) 
+            return;
+        if (Vector3.Distance(hand.transform.position, transform.position) > grabReach) 
+            return;
         _isGrabbed = true;
         _grabbingHand = hand;
         _grabOffset = transform.position - hand.transform.position;
@@ -45,8 +50,16 @@ public class GrabTable : MonoBehaviour
 
     private void UpdateGrab()
     {
-        if (_grabbingHand == null) { Drop(); return; }
-        if (!_grabbingHand.GetFingerIsPinching(OVRHand.HandFinger.Index)) { Drop(); return; }
+        if (_grabbingHand == null)
+        { 
+            Drop(); 
+            return; 
+        }
+        if (!_grabbingHand.GetFingerIsPinching(OVRHand.HandFinger.Index)) 
+        { 
+            Drop(); 
+            return; 
+        }
         transform.position = _grabbingHand.transform.position + _grabOffset;
         if (pianoOctave != null)
             pianoOctave.transform.position = transform.position + _octaveOffset;
